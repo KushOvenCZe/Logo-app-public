@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<meta name="robots" content="noindex">
+<title>Co je to za logo?</title>
+<style>
+@font-face{font-family:Bungee;src:url(fonts/bungee-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+20A0-20C0}
+@font-face{font-family:Bungee;src:url(fonts/bungee-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{--noc:#0E2A3B;--soumrak:#F0A05A;--cihla:#8A4030;--tma:#17212A;--papir:#FBF6E9;--zarovka:#FFC93C;--ano:#1F9D63}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--noc)}
+body{font-family:Barlow,sans-serif;font-weight:600;color:var(--papir)}
+#sc{position:absolute;left:0;top:0;width:1080px;transform-origin:0 0;overflow:hidden;background:var(--noc)}
+#sky{position:absolute;left:0;top:0;width:100%}
+#blk{position:absolute;left:0;top:0;width:1080px;height:860px;transform-origin:540px 0}
+/* hlavička */
+#head{position:absolute;left:60px;right:60px;top:0;height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+#title{font:400 52px/1 Bungee,sans-serif;white-space:nowrap}
+#no{font-size:44px;line-height:1;white-space:nowrap}
+/* billboard */
+#bb{position:absolute;left:50px;top:96px;width:980px;height:496px;background:var(--tma);border-radius:14px}
+#face{position:absolute;left:24px;top:24px;width:932px;height:396px;background:var(--papir);overflow:hidden}
+#cv{position:absolute;inset:0;width:932px;height:396px}
+#bulbs{position:absolute;left:24px;right:24px;bottom:15px;height:46px;display:flex;align-items:center;justify-content:space-between}
+#bulbs i{width:24px;height:24px;border-radius:50%;background:#3A4650}
+#bulbs i.on{background:var(--zarovka);box-shadow:0 0 0 5px rgba(255,201,60,.22)}
+#bulbs.rush i.on{background:#FF7A4D;box-shadow:0 0 0 5px rgba(255,122,77,.25)}
+#pts{position:absolute;right:-16px;top:-22px;background:var(--zarovka);color:var(--tma);font:400 38px/1 Bungee,sans-serif;padding:15px 20px 13px;border-radius:10px;transform:rotate(3deg)}
+.leg{position:absolute;top:592px;width:20px;height:114px;background:var(--tma)}
+/* lávka pod billboardem: nápověda a odpověď */
+#walk{position:absolute;left:0;right:0;top:604px;height:92px;display:flex;align-items:center;justify-content:center}
+#walk>div{background:var(--tma);height:76px;padding:0 30px;display:flex;align-items:center;gap:26px;border-radius:0 0 12px 12px;font-size:46px;max-width:980px;white-space:nowrap}
+#mask{letter-spacing:.24em;font-weight:700;color:var(--zarovka)}
+#mask:empty,#cat:empty{display:none}
+#ans{display:none;font:400 60px/1 Bungee,sans-serif;color:var(--papir)}
+.reveal #ans{display:block}.reveal #cat,.reveal #mask{display:none}
+.reveal #walk>div{background:var(--ano);height:88px}
+/* první tři: velká okna v nejvyšším patře */
+#top{position:absolute;left:50px;right:50px;top:706px;height:146px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.t{background:#33262A;border:8px solid #EBDFC8;height:146px;display:flex;align-items:center;gap:14px;padding:0 14px;min-width:0;color:#A89A92;font-size:34px}
+.t.on{background:#FFDF95;color:var(--tma)}
+.t .av{width:84px;height:84px;font-size:40px}
+.t div.x{min-width:0;flex:1}
+.t b{display:block;font-size:38px;line-height:1.08;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t span{font:400 34px/1.1 Bungee,sans-serif;white-space:nowrap}
+.av{border-radius:50%;background:var(--tma);color:var(--papir);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;font-weight:700;position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* dům */
+#dum{position:absolute;left:0;right:0;bottom:0;background-color:var(--cihla);background-image:linear-gradient(rgba(40,14,8,.35) 3px,transparent 3px),linear-gradient(90deg,rgba(40,14,8,.28) 3px,transparent 3px),linear-gradient(90deg,rgba(40,14,8,.28) 3px,transparent 3px);background-size:100% 26px,72px 52px,72px 52px;background-position:0 0,0 0,36px 26px}
+#rim{position:absolute;left:-10px;right:-10px;top:-18px;height:26px;background:#D9C7A8;border-bottom:6px solid #A98F6C}
+#okna{position:absolute;left:0;width:1080px}
+#stin{position:absolute;inset:0;background:linear-gradient(rgba(18,10,14,0) 8%,rgba(18,10,14,.5) 45%)}
+/* kdo uhodl */
+#ok{position:absolute;left:50px;top:0;width:760px;height:84px;pointer-events:none}
+.k{position:absolute;left:0;top:6px;background:var(--ano);color:#fff;font-size:44px;font-weight:700;padding:8px 20px 10px;border-radius:10px;max-width:740px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .25s}
+/* text místo loga */
+#msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;color:var(--tma);text-align:center;gap:14px;padding:0 40px}
+#msg.on{display:flex}#msg b{font:400 76px/1.05 Bungee,sans-serif;max-width:850px;overflow:hidden;text-overflow:ellipsis}#msg span{font-size:50px;line-height:1.1}
+#ctl{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 14px 14px;display:none;gap:10px;justify-content:center;background:rgba(14,42,59,.94);z-index:9}
+#ctl.on{display:flex}#ctl button{font:700 18px Barlow,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--papir);color:var(--tma)}
+#off{position:absolute;left:0;right:0;top:0;text-align:center;font-size:30px;background:#B4412E;padding:8px 40px;display:none;z-index:4}
+</style>
+</head>
+<body>
+<div id="sc">
+  <svg id="sky" viewBox="0 0 1080 1160" preserveAspectRatio="none" height="1160" aria-hidden="true">
+    <rect width="1080" height="1160" fill="#0E2A3B"/><rect y="380" width="1080" height="780" fill="#1C4657"/><rect y="600" width="1080" height="560" fill="#3F6E74"/><rect y="720" width="1080" height="440" fill="#C98A5C"/><rect y="850" width="1080" height="300" fill="#F0A05A"/>
+    <g fill="#FBF6E9"><rect x="120" y="90" width="6" height="6"/><rect x="310" y="180" width="6" height="6"/><rect x="505" y="60" width="8" height="8"/><rect x="700" y="150" width="6" height="6"/><rect x="930" y="110" width="8" height="8"/><rect x="60" y="260" width="6" height="6"/><rect x="1010" y="290" width="6" height="6"/><rect x="820" y="240" width="5" height="5"/><rect x="220" y="300" width="5" height="5"/></g>
+    <path fill="#17394A" transform="translate(0 90)" d="M0 1160V840h70v-60h90v110h60v-170h50v-40h20v40h50v210h80v-90h110v90h60V740h100v190h70V800h30v-50h16v50h54v110h60V700h80v80h90v380z"/>
+  </svg>
+  <div id="dum"><div id="rim"></div><svg id="okna" aria-hidden="true"></svg><div id="stin"></div></div>
+  <div id="blk">
+    <div class="leg" style="left:170px"></div><div class="leg" style="left:890px"></div>
+    <div id="head"><div id="title"></div><div id="no"></div></div>
+    <div id="bb"><div id="face"><canvas id="cv" width="932" height="396"></canvas><div id="msg"><b></b><span></span></div></div><div id="bulbs"></div><div id="pts"></div></div>
+    <div id="walk"><div><span id="cat"></span><span id="mask"></span><span id="ans"></span></div></div>
+    <div id="top"></div>
+    <div id="ok"></div>
+  </div>
+  <div id="off">Spojení s telefonem vypadlo, zkouším znovu…</div>
+</div>
+<div id="ctl"><button type="button" id="bSet">Nastavení</button><button type="button" id="bFs">Celá obrazovka</button></div>
+<script src="prenos.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const W = 932, H = 396, PAPIR = [251, 246, 233], TMA = [23, 33, 42];
+const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// klíč v odkazu = stránka běží mimo telefon
+const KEY = (/[?&#]k=([a-f0-9]{20})/.exec(location.search + location.hash) || [])[1] || '', WEBIMG = {};
+let ST = null, endAt = 0, img = null, tok = '', view = null, anim = 0;
+
+// ---------- rozměry: nahoře místo pro lištu TikToku, dole pro chat ----------
+function layout() {
+  const c = (ST && ST.cfg) || { topSpace: 15, chatSpace: 40 };
+  const k = Math.min(innerWidth / 1080, innerHeight / 1600), h = innerHeight / k;
+  $('sc').style.height = h + 'px'; $('sc').style.transform = `translateX(${(innerWidth - 1080 * k) / 2}px) scale(${k})`;
+  const top = h * c.topSpace / 100, avail = h * (100 - c.topSpace - c.chatSpace) / 100, s = Math.min(1.12, Math.max(.5, avail / 870));
+  const sw = Math.min(s, 1);                      // šířka billboardu už větší být nemůže
+  $('blk').style.transform = `translateY(${top + Math.max(0, (avail - 870 * sw) / 2)}px) scale(${sw})`;
+  const y0 = top + Math.max(0, (avail - 870 * sw) / 2), roof = y0 + 690 * sw;
+  $('sky').setAttribute('height', roof + 40); $('dum').style.top = roof + 'px';
+  const in0 = 180 * sw;                           // pod velkými okny
+  $('okna').style.top = in0 + 'px'; house(h - roof - in0);
+}
+// Okna domu: nehybná kulisa, tlumená, aby byl přes ni čitelný chat. 0 = tma, 1 = zatažené závěsy, 2 = svítí se
+const ROOMS = [0, 2, 1, 0, 1, 0, 0, 2, 0, 1, 2, 0, 2, 0, 0, 1]; let houseH = 0;
+function house(h) {
+  h = Math.round(h); if (h === houseH) return; houseH = h; const S = $('okna'); let o = '';
+  for (let r = 0; 34 + r * 330 < h; r++) for (let c = 0; c < 4; c++) {
+    const k = ROOMS[(r * 4 + c) % ROOMS.length], lit = k === 2, g = lit ? '#B27A45' : '#1D3440';
+    o += `<g transform="translate(${72 + c * 255} ${44 + r * 330})">
+      <path d="M-14 0 L-22 -34 H193 L185 0Z" fill="#A65A45"/><path d="M71 0 L66 -40 H105 L100 0Z" fill="#D9C7A8"/>
+      <rect x="-10" width="191" height="226" fill="#C9B796"/><rect x="2" y="10" width="167" height="206" fill="#6E5A48"/>
+      <rect x="10" y="18" width="151" height="190" fill="${g}"/>
+      ${lit ? '<path d="M85 18V44" stroke="#3B2A24" stroke-width="4"/><path d="M67 62L76 44H94L103 62Z" fill="#E9C48A"/>' : '<path d="M10 150L112 18H146L10 194Z" fill="#2A4A57"/><path d="M40 208L161 52V76L60 208Z" fill="#2A4A57"/>'}
+      ${k ? `<path d="M10 18H60Q58 110 26 208H10Z" fill="${lit ? '#8F4B3C' : '#5B6D70'}"/><path d="M161 18H111Q113 110 145 208H161Z" fill="${lit ? '#8F4B3C' : '#5B6D70'}"/>` : ''}
+      <path d="M85.500 18V208M10 92H161" stroke="#C9B796" stroke-width="9"/>
+      <rect x="80" y="140" width="11" height="22" fill="#6E5A48"/>
+      <rect x="-24" y="226" width="219" height="18" fill="#D9C7A8"/><rect x="-16" y="244" width="203" height="9" fill="#4A1F17"/></g>`;
+  }
+  S.setAttribute('height', h); S.setAttribute('viewBox', `0 0 1080 ${h}`); S.style.height = h + 'px'; S.innerHTML = o;
+}
+addEventListener('resize', layout);
+
+// ---------- logo: průměr barev v dlaždicích ----------
+function toRgb(h) { return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); }
+const lum = (c) => (c[0] * .299 + c[1] * .587 + c[2] * .114);
+async function loadLogo(l) {
+  tok = l.token; img = null; view = null;
+  let blob;
+  if (KEY) { if (!WEBIMG[l.token]) throw new Error('logo'); blob = WEBIMG[l.token]; }
+  else { const r = await fetch('api/logo/img/' + l.token, { cache: 'no-store' }); if (!r.ok) throw new Error('logo'); blob = await r.blob(); }
+  if (/svg/.test(blob.type)) {   // SVG bez rozměrů by se v některých prohlížečích nenakreslilo
+    const d = new DOMParser().parseFromString(await blob.text(), 'image/svg+xml').documentElement;
+    const vb = (d.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number); const vw = vb[2] || parseFloat(d.getAttribute('width')) || 24, vh = vb[3] || parseFloat(d.getAttribute('height')) || 24;
+    if (!vb[2]) d.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+    const m = 1000 / Math.max(vw, vh); d.setAttribute('width', vw * m); d.setAttribute('height', vh * m);
+    blob = new Blob([new XMLSerializer().serializeToString(d)], { type: 'image/svg+xml' });
+  }
+  const u = URL.createObjectURL(blob), im = new Image(); im.src = u; await im.decode(); URL.revokeObjectURL(u);
+  if (tok !== l.token) return;
+  // najít skutečný obrys a vyříznout ho
+  const q = 1000 / Math.max(im.naturalWidth, im.naturalHeight), sw = Math.max(1, Math.round(im.naturalWidth * q)), sh = Math.max(1, Math.round(im.naturalHeight * q));
+  const a = document.createElement('canvas'); a.width = sw; a.height = sh; const ac = a.getContext('2d', { willReadFrequently: true }); ac.drawImage(im, 0, 0, sw, sh);
+  const d = ac.getImageData(0, 0, sw, sh).data; let x0 = sw, y0 = sh, x1 = 0, y1 = 0;
+  for (let y = 0; y < sh; y += 2) for (let x = 0; x < sw; x += 2) { const i = (y * sw + x) * 4; if (d[i + 3] > 40 && !(l.own && d[i] > 243 && d[i + 1] > 243 && d[i + 2] > 243)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  if (x1 <= x0 || y1 <= y0) { x0 = y0 = 0; x1 = sw - 1; y1 = sh - 1; }
+  img = { cv: a, d, sw, x0, y0, w: x1 - x0 + 1, h: y1 - y0 + 1, own: l.own, col: l.own ? null : toRgb(l.color) };
+}
+// barva plochy billboardu: světlá značka dostane tmavý podklad
+function paper(colored) { if (img && img.own) return [255, 255, 255]; return colored && img && img.col && lum(img.col) > 185 ? TMA : PAPIR; }
+function grid(n, colored) {
+  const k = Math.min(780 / img.w, 316 / img.h), dw = img.w * k, dh = img.h * k, t = Math.max(dw, dh) / n;
+  const nx = Math.max(1, Math.round(dw / t)), ny = Math.max(1, Math.round(dh / t)), bg = paper(colored), cells = new Array(nx * ny);
+  for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) {
+    const ax = img.x0 + Math.floor(gx * img.w / nx), bx = img.x0 + Math.max(Math.floor((gx + 1) * img.w / nx), Math.floor(gx * img.w / nx) + 1);
+    const ay = img.y0 + Math.floor(gy * img.h / ny), by = img.y0 + Math.max(Math.floor((gy + 1) * img.h / ny), Math.floor(gy * img.h / ny) + 1);
+    const st = Math.max(1, Math.floor(Math.min(bx - ax, by - ay) / 24)); let r = 0, g = 0, b = 0, m = 0;
+    for (let y = ay; y < by; y += st) for (let x = ax; x < bx; x += st) {
+      const i = (y * img.sw + x) * 4, al = img.d[i + 3] / 255; let c;
+      if (img.own) { c = [img.d[i], img.d[i + 1], img.d[i + 2]]; if (!colored) { const v = lum(c); c = [v, v, v]; } } else c = colored ? img.col : TMA;
+      r += c[0] * al + bg[0] * (1 - al); g += c[1] * al + bg[1] * (1 - al); b += c[2] * al + bg[2] * (1 - al); m++;
+    }
+    cells[gy * nx + gx] = `rgb(${r / m | 0},${g / m | 0},${b / m | 0})`;
+  }
+  return { nx, ny, x: (W - dw) / 2, y: (H - dh) / 2, tw: dw / nx, th: dh / ny, cells, bg: `rgb(${bg})` };
+}
+const cx = $('cv').getContext('2d');
+const sheet = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+function draw(n, colored) {   // n = 0: ostré logo bez dlaždic
+  const c = sheet(), g2 = c.getContext('2d');
+  if (!n) {
+    const k = Math.min(780 / img.w, 316 / img.h), t = document.createElement('canvas'); t.width = img.w; t.height = img.h; const tc = t.getContext('2d');
+    tc.drawImage(img.cv, -img.x0, -img.y0); if (img.col) { tc.globalCompositeOperation = 'source-in'; tc.fillStyle = `rgb(${img.col})`; tc.fillRect(0, 0, img.w, img.h); }
+    g2.fillStyle = `rgb(${paper(true)})`; g2.fillRect(0, 0, W, H); g2.imageSmoothingQuality = 'high'; g2.drawImage(t, (W - img.w * k) / 2, (H - img.h * k) / 2, img.w * k, img.h * k); return c;
+  }
+  const g = grid(n, colored); g2.fillStyle = g.bg; g2.fillRect(0, 0, W, H);
+  for (let y = 0; y < g.ny; y++) for (let x = 0; x < g.nx; x++) { const a = Math.round(g.x + x * g.tw), b = Math.round(g.y + y * g.th); g2.fillStyle = g.cells[y * g.nx + x]; g2.fillRect(a, b, Math.round(g.x + (x + 1) * g.tw) - a, Math.round(g.y + (y + 1) * g.th) - b); }
+  return c;
+}
+// billboard se přetáčí zleva doprava jako staré otočné reklamy: 14 pruhů
+function flip(next) {
+  cancelAnimationFrame(anim); const old = view; view = next; const N = 14, S = W / N | 0;
+  if (!old || quiet) { cx.drawImage(next, 0, 0); return; }
+  const t0 = performance.now();
+  (function step(t) {
+    const T = (t - t0) / 1000; let run = false; cx.fillStyle = '#17212A'; cx.fillRect(0, 0, W, H);
+    for (let i = 0; i < N; i++) {
+      const p = Math.min(1, Math.max(0, (T - i * .028) / .3)), x = i * S, w = i === N - 1 ? W - x : S, q = Math.max(1, w * Math.abs(Math.cos(p * Math.PI))); if (p < 1) run = true;
+      cx.drawImage(p < .5 ? old : next, x, 0, w, H, x + (w - q) / 2, 0, q, H);
+    }
+    if (run) anim = requestAnimationFrame(step); else cx.drawImage(next, 0, 0);
+  })(t0);
+}
+
+// ---------- průběh kola ----------
+let stage = '', roundTotal = 0, roundEnd = 0;
+function wanted() {
+  if (!ST || !ST.logo || !img || tok !== ST.logo.token) return;
+  let n, colored;
+  if (ST.phase === 'reveal') { n = 0; colored = true; }
+  else {
+    const p = Math.min(.999, Math.max(0, 1 - (roundEnd - clock()) / roundTotal)), L = ST.logo.levels;
+    n = L[Math.floor(p * L.length)]; colored = ST.cfg.colorMode === 'hned' || (ST.cfg.colorMode === 'pulka' && p >= .5);
+  }
+  const key = tok + n + colored; if (key === stage) return; stage = key;
+  flip(draw(n, colored));
+}
+let frozen = 0; const clock = () => frozen || Date.now();
+function tick() {
+  if (!ST) return; const left = Math.max(0, endAt - clock());
+  if (ST.phase === 'round') {
+    wanted();
+    const rush = ST.right.length > 0 && ST.cfg.endMode === 'dobeh', total = rush ? ST.total : roundTotal, b = $('bulbs');
+    b.className = rush ? 'rush' : ''; const on = Math.ceil(b.children.length * left / total); [...b.children].forEach((x, i) => x.className = i < on ? 'on' : '');
+    const p = 1 - (roundEnd - clock()) / roundTotal, pts = rush ? 1 : p < 1 / 3 ? 3 : p < 2 / 3 ? 2 : 1;
+    $('pts').style.display = ''; $('pts').textContent = pts === 1 ? '1 bod' : pts + ' body';
+    $('cat').textContent = ST.cfg.hintCat && p > .3 ? ST.logo.cat : '';
+    $('mask').textContent = ST.cfg.hintLetters && p > .6 ? ST.logo.mask : '';
+    if (!$('cat').textContent && !$('mask').textContent) $('cat').textContent = ST.cfg.callText || 'Poznáš ho?';
+    const sec = Math.ceil(left / 1000); if (sec !== lastSec && sec <= 3 && sec > 0) beep(660, .06); lastSec = sec;
+  } else { $('pts').style.display = 'none'; $('bulbs').className = ''; [...$('bulbs').children].forEach((x) => x.className = ST.phase === 'reveal' || ST.phase === 'podium' ? 'on' : ''); if (ST.phase === 'reveal') wanted(); }
+}
+let lastSec = 0;
+setInterval(tick, 200);
+
+// ---------- lidé ----------
+function avatar(u) { const a = el('div', 'av', (u.n || '?').trim().charAt(0).toUpperCase()); if (/^https:\/\//.test(u.av)) { const i = new Image(); i.onerror = () => i.remove(); i.src = u.av; a.append(i); } return a; }
+const body = (n) => n + (n === 1 ? ' bod' : n > 1 && n < 5 ? ' body' : ' bodů');
+let topKey = '';
+function drawTop() {
+  const key = JSON.stringify(ST.top); if (key === topKey) return; topKey = key;
+  $('top').replaceChildren(...[0, 1, 2].map(i => { const u = ST.top[i], t = el('div', 't' + (u ? ' on' : '')); const x = el('div', 'x');
+    if (u) { t.append(avatar(u)); x.append(el('b', '', `${i + 1}. ${u.n}`), el('span', '', body(u.pts))); } else x.textContent = `${i + 1}. místo je volné`; t.append(x); return t; }));
+}
+let chips = [], chipT = 0;
+function chip(m) {
+  const k = el('div', 'k', `${m.u.n} to ví, +${m.pts}`); chips.forEach(c => c.remove()); chips = [k]; $('ok').append(k); $('title').style.opacity = 0; clearTimeout(chipT);
+  chipT = setTimeout(() => { k.style.opacity = 0; $('title').style.opacity = 1; }, 2600);
+  if (m.first) { beep(784, .12); setTimeout(() => beep(1047, .2), 120); } else beep(880, .1);
+}
+
+// ---------- stav ze serveru ----------
+function apply(s) {
+  const was = ST; ST = s; endAt = Date.now() + s.left; frozen = 0;
+  const bulbsN = 20; if ($('bulbs').children.length !== bulbsN) $('bulbs').replaceChildren(...Array.from({ length: bulbsN }, () => el('i')));
+  if (s.phase === 'round' && !s.right.length || (s.phase === 'round' && !roundTotal) || (s.logo && tok !== s.logo.token)) { roundTotal = s.total || 1; roundEnd = endAt; }
+  else if (s.phase === 'round' && s.cfg.endMode === 'cely') roundEnd = endAt;
+  if (s.paused) frozen = Date.now();
+  layout();
+  $('title').textContent = s.cfg.title; fit($('title'), 52, 760);
+  $('no').textContent = s.phase === 'stop' ? '' : `Logo ${s.no} z ${s.rounds}`;
+  document.body.classList.toggle('reveal', s.phase === 'reveal');
+  drawTop();
+  if (!was || was.phase !== s.phase || was.no !== s.no) { if (s.phase === 'reveal') s.right.length ? 0 : beep(220, .25); }
+  if (s.logo && s.logo.token !== tok) { stage = ''; loadLogo(s.logo).then(tick).catch(() => { tok = ''; setTimeout(() => { if (ST && ST.logo && ST.logo.token !== tok) loadLogo(ST.logo).then(tick).catch(() => { tok = ''; }); }, 800); }); }
+  if (s.phase === 'reveal') { $('ans').textContent = s.logo.name; fit($('ans'), 60, 900); }
+  const M = $('msg'), say = (a, b) => { M.className = 'on'; M.children[0].textContent = a; fit(M.children[0], 76, 850); M.children[1].textContent = b; cancelAnimationFrame(anim); cx.fillStyle = '#FBF6E9'; cx.fillRect(0, 0, W, H); view = null; stage = ''; };
+  if (s.paused) say('Pauza', 'Hned pokračujeme');
+  else if (s.phase === 'stop') { say('Za chvíli začínáme', 'Poznáš logo z pár čtverečků?'); $('cat').textContent = '3, 2 nebo 1 bod podle rychlosti'; $('mask').textContent = ''; }
+  else if (s.phase === 'podium') { const w = s.podium[0]; say(w ? w.n : 'Tentokrát nikdo', w ? `vyhrává s ${w.pts} ${w.pts === 1 ? 'bodem' : 'body'}` : 'Další hra začne za chvíli'); $('cat').textContent = 'Další hra začne za chvíli'; $('mask').textContent = ''; if (w && (!was || was.phase !== 'podium')) [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 140)); }
+  else if (M.className) { M.className = ''; stage = ''; }
+  tick();
+}
+function fit(e, size, max) { e.style.fontSize = size + 'px'; const w = e.scrollWidth; if (w > max) e.style.fontSize = Math.max(26, size * max / w) + 'px'; }
+
+// ---------- zvuk ----------
+let ac = null;
+function beep(f, d) { if (!ST || !ST.cfg.soundOn) return; try { ac = ac || new AudioContext(); if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.18, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02); } catch (e) { } }
+
+// ---------- spojení ----------
+let gone = 0;
+function connect() {
+  const key = new URLSearchParams(location.search).get('klic');
+  const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/_logo' + (key ? '?klic=' + encodeURIComponent(key) : ''));
+  ws.onopen = () => { clearTimeout(gone); $('off').style.display = 'none'; ws.send(JSON.stringify({ type: 'hello', role: 'scene' })); };
+  ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m.type === 'state') apply(m); else if (m.type === 'right') chip(m); };
+  ws.onclose = () => { clearTimeout(gone); gone = setTimeout(() => $('off').style.display = 'block', 4000); setTimeout(connect, 1500); };
+}
+// Na GitHubu: stav hry chodí z telefonu přes přenosové servery, zašifrovaný klíčem z odkazu
+async function connectWeb() {
+  const enc = new TextEncoder(), dec = new TextDecoder(), sha = (t) => crypto.subtle.digest('SHA-256', enc.encode(t));
+  const note = (t) => { $('off').textContent = t || ''; $('off').style.display = t ? 'block' : 'none'; };
+  const key = await crypto.subtle.importKey('raw', await sha('klic:' + KEY), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const base = 'kuslogo/' + [...new Uint8Array(await sha('tema:' + KEY))].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+  let last = 0, lastAt = Date.now(), had = false, chain = Promise.resolve();
+  const got = async (bytes) => {
+    let m; try { m = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, key, bytes.slice(12)))); } catch (e) { return; }
+    if (m.n <= last) return; last = m.n; lastAt = Date.now(); if (!had) { had = true; } note('');
+    if (m.type === 'img') { for (const k in WEBIMG) delete WEBIMG[k]; WEBIMG[m.token] = new Blob([Uint8Array.from(atob(m.data), c => c.charCodeAt(0))], { type: m.mime }); if (ST && ST.logo && ST.logo.token === m.token && !img) { stage = ''; loadLogo(ST.logo).then(tick).catch(() => { }); } }
+    else if (m.type === 'state') apply(m); else if (m.type === 'right') chip(m);
+  };
+  const servers = window.PRENOS_TEST || PRENOS.SERVERS;
+  const C = servers.map(url => PRENOS.connect({ WS: WebSocket, url, topic: base + '/d', onMessage: (b) => { chain = chain.then(() => got(b)); }, onState: (ok) => { if (ok) hello(true); } }));
+  async function hello(first) {
+    const need = !!(ST && ST.logo && !WEBIMG[ST.logo.token]) || !had, iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify({ t: Date.now(), first: !!first || !had, need })))), b = new Uint8Array(12 + ct.length); b.set(iv); b.set(ct, 12); C.forEach(c => c.send(base + '/u', b));
+  }
+  let i = 0; setInterval(() => { i++; const need = !had || (ST && ST.logo && !WEBIMG[ST.logo.token]); if (need || i % 7 === 0) hello(false);
+    if (Date.now() - lastAt > 13000) note(!C.some(c => c.ok) ? 'Tahle síť přenos nepustí. Zkouším znovu…' : 'Telefon se neozývá. Je hra v telefonu zapnutá?'); }, 2000);
+}
+layout(); document.fonts.ready.then(() => { if (ST) apply(ST); });
+if (KEY) connectWeb(); else if (/github\.io$/.test(location.hostname)) { $('off').textContent = 'V odkazu chybí klíč. Zkopíruj ho celý z aplikace, záložka Do Studia.'; $('off').style.display = 'block'; } else connect();
+
+// ťuknutí: ovládání na 4 s (jen v telefonu)
+let ct = 0; const app = window.AndroidBridge;
+$('sc').onclick = () => { if (!app) return; $('ctl').classList.add('on'); clearTimeout(ct); ct = setTimeout(() => $('ctl').classList.remove('on'), 4000); };
+$('bSet').onclick = () => { location.href = '/'; }; $('bFs').onclick = () => { if (app && app.toggleFullscreen) app.toggleFullscreen(); };
+window.onAndroidBack = () => { location.href = '/'; return true; };
+</script>
+</body>
+</html>
