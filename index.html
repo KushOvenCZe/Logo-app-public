@@ -66,9 +66,25 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 #s1 .av{width:98px;height:98px;margin-left:-49px}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nikdo b{opacity:.7}
-/* kdo uhodl */
-#ok{position:absolute;left:64px;top:0;width:740px;height:76px;pointer-events:none}
-.k{position:absolute;left:0;top:2px;max-width:740px;padding:9px 26px 11px;border-radius:26px;background:linear-gradient(180deg,#4FC08E,#1E8560);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 6px 0 #125A40,0 16px 22px rgba(8,34,48,.4);font-size:42px;line-height:50px;font-weight:700;text-shadow:0 1px 3px rgba(0,50,30,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity .25s}
+/* kdo uhodl: pruh pod logem a tabulka vedle loga */
+#hit{position:absolute;inset:0;border-radius:0 0 58px 58px;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 40px;background:linear-gradient(180deg,#4FC795,#1B8A61);font-size:50px;font-weight:800;text-shadow:0 2px 5px rgba(0,50,30,.45);white-space:nowrap;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+#hit.on{opacity:1;transform:none}#hit b{overflow:hidden;text-overflow:ellipsis;max-width:620px}#hit span{background:#fff;color:#12704E;border-radius:22px;padding:4px 22px 6px;text-shadow:none}
+#cv{transition:transform .45s cubic-bezier(.3,.8,.3,1)}.uhod #face{background:#fff}.uhod #cv{transform:translateX(-224px) scale(.5)}
+#kdo{position:absolute;right:0;top:0;bottom:0;width:452px;padding:14px 20px 14px 22px;color:var(--ink);background:linear-gradient(180deg,#E6F1EF,#CFE1DF);box-shadow:-8px 0 18px rgba(8,34,48,.14);transform:translateX(105%);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.uhod #kdo{transform:none}
+#kdo h2,#tab h2{font-size:36px;line-height:44px;font-weight:800}
+.hl{display:flex;justify-content:space-between;align-items:baseline}.hl small{font-size:26px;font-weight:700;color:#4B6B76}
+.rd{display:flex;align-items:center;gap:14px;height:68px;margin-top:6px;padding:0 14px 0 8px;border-radius:22px;background:linear-gradient(180deg,#fff,#F2F6F5);box-shadow:0 4px 0 #A9C3C3,0 8px 12px rgba(8,34,48,.12)}
+.rd.novy{animation:novy .5s cubic-bezier(.3,1.5,.5,1)}@keyframes novy{from{transform:translateX(60px) scale(.9);opacity:0}}
+.rd .av{position:relative;left:auto;bottom:auto;margin:0;width:52px;height:52px;font-size:26px;border-width:3px;box-shadow:none;flex:none}
+.rd b{flex:1;min-width:0;font-size:32px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd i{font-style:normal;font-size:31px;line-height:42px;font-weight:800;color:#fff;background:linear-gradient(180deg,#45B989,#1B8A61);border-radius:14px;padding:0 11px;flex:none}
+.rd em{font-style:normal;font-size:33px;font-weight:800;min-width:46px;text-align:right;flex:none}
+.rd u{text-decoration:none;font-size:32px;font-weight:800;width:34px;text-align:right;color:#4B6B76;flex:none}
+.rd.dalsi{justify-content:center;font-size:30px;height:52px;box-shadow:none;background:none}
+#tab{position:absolute;inset:0;display:none;padding:12px 24px;color:var(--ink);background:linear-gradient(180deg,#F1F7F6,#D6E6E4)}#tab.on{display:block}
+#tab .mr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);grid-auto-flow:column;gap:0 20px}
+#tab .rd{height:66px}#tab .rd:first-child{background:linear-gradient(180deg,#FFF0C9,#FFD591);box-shadow:0 4px 0 #D9A24E,0 8px 12px rgba(8,34,48,.12)}
 /* text a hlasování místo loga */
 #msg,#vol{position:absolute;inset:0;display:none;color:var(--ink);background:linear-gradient(180deg,#fff,#F3EFE6)}
 #msg{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:0 40px}
@@ -82,7 +98,7 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 #ctl{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 14px 14px;display:none;gap:10px;justify-content:center;background:rgba(10,37,50,.94);z-index:9}
 #ctl.on{display:flex}#ctl button{font:700 17px Figtree,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--slunce);color:var(--ink)}
 #off{position:absolute;left:0;right:0;top:0;text-align:center;font-size:30px;background:#A33E2A;padding:8px 40px;display:none;z-index:4}
-@media (prefers-reduced-motion:reduce){.trpyt,#snih i,#prase{animation:none}.vo i,#dra i,#dra b{transition:none}}
+@media (prefers-reduced-motion:reduce){.trpyt,#snih i,#prase,.rd.novy{animation:none}.vo i,#dra i,#dra b{transition:none}}
 </style>
 </head>
 <body>
@@ -104,12 +120,11 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
   <div id="snih"><i></i><i></i></div>
   <div id="blk">
     <div id="head"><div id="title"></div><div id="no"></div></div>
-    <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"></span><span id="ans"></span><span id="pts"></span></div></div>
-      <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Vyberte kategorii</h2><div id="moz"></div></div></div></div>
+    <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><span></span></div></div>
+      <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="kdo"><div class="hl"><h2>Uhodli</h2><small>teď a celkem</small></div><div id="kdoR"></div></div><div id="tab"><div class="hl"><h2>Průběžné pořadí</h2><small></small></div><div class="mr"></div></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Vyberte kategorii</h2><div id="moz"></div></div></div></div>
     <svg id="molo" viewBox="0 0 1008 60" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C6A50"/><stop offset="1" stop-color="#C49A73"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A563D"/><stop offset="1" stop-color="#3B2A24"/></linearGradient></defs>
       <path d="M46 0H962L1008 34H0Z" fill="url(#d1)"/><path d="M160 0L126 34M280 0L257 34M400 0L388 34M520 0V34M640 0L652 34M760 0L783 34M880 0L914 34" stroke="#6B4C37" stroke-width="3" opacity=".6"/><ellipse cx="504" cy="25" rx="470" ry="8" fill="#2A1B12" opacity=".35"/><path d="M0 34H1008V54H0Z" fill="url(#d2)"/><path d="M0 34H1008" stroke="#E3BD95" stroke-width="2"/></svg>
     <div class="st" id="s2"></div><div class="st" id="s3"></div><div class="st" id="s1"></div>
-    <div id="ok"></div>
   </div>
   <div id="off">Spojení s telefonem vypadlo, zkouším znovu…</div>
 </div>
@@ -238,7 +253,7 @@ function draw(n, colored) {   // n = 0: ostré logo bez dlaždic
     let col = img.own ? [R / A, G / A, B / A] : colored ? img.col : TMA; if (img.own && !colored) { const v = lum(col); col = [v, v, v]; }
     const x0 = Math.round(X + gx * tw), y0 = Math.round(Y + gy * th), w = Math.round(X + (gx + 1) * tw) - x0, q = Math.round(Y + (gy + 1) * th) - y0;
     g.globalAlpha = A / m; g.fillStyle = `rgb(${col.map(Math.round)})`; g.fillRect(x0, y0, w, q);
-    if (hrana) { const e = Math.max(2, Math.round(Math.min(w, q) * .06)); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(x0, y0, w, e); g.fillRect(x0, y0 + e, e, q - e); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x0, y0 + q - e, w, e); g.fillRect(x0 + w - e, y0 + e, e, q - 2 * e); }
+    if (hrana && lum(col) < 246) { const e = Math.max(2, Math.round(Math.min(w, q) * .06)); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(x0, y0, w, e); g.fillRect(x0, y0 + e, e, q - e); g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x0, y0 + q - e, w, e); g.fillRect(x0 + w - e, y0 + e, e, q - 2 * e); }
   }
   g.globalAlpha = 1; return c;
 }
@@ -287,7 +302,8 @@ function tick() {
     const sec = Math.ceil(left / 1000); if (sec !== lastSec && sec <= 3 && sec > 0) beep(660, .06); lastSec = sec;
   } else {
     text('pts', ''); text('mask', ''); if (ST.phase === 'reveal') wanted();
-    sun(ST.phase === 'vyber' ? (ST.total ? left / ST.total : 1) : ST.phase === 'podium' ? left / ST.total : 1);
+    if (ST.phase === 'tabulka') text('cat', 'Další logo přijde za chvilku');
+    sun(ST.phase === 'vyber' ? (ST.total ? left / ST.total : 1) : ST.phase === 'podium' || ST.phase === 'tabulka' ? left / ST.total : 1);
   }
 }
 let lastSec = 0, maskTok = '';
@@ -302,11 +318,24 @@ function drawTop() {
   [0, 1, 2].forEach(i => { const u = ST.top[i], t = $('s' + (i + 1)), p = el('div', 'p'); t.className = 'st' + (u ? '' : ' nikdo');
     p.append(el('b', '', u ? `${i + 1}. ${u.n}` : `${i + 1}.`)); if (u) p.append(el('span', '', body(u.pts))); t.replaceChildren(...(u ? [avatar(u)] : []), el('div', 'v'), p); });
 }
-let chips = [], chipT = 0;
+let hitT = 0;
 function chip(m) {
-  const k = el('div', 'k', `${m.u.n} to ví, +${m.pts}`); chips.forEach(c => c.remove()); chips = [k]; $('ok').append(k); $('title').style.opacity = 0; clearTimeout(chipT);
-  chipT = setTimeout(() => { k.style.opacity = 0; $('title').style.opacity = 1; }, 2600);
+  const h = $('hit'); h.children[0].textContent = m.u.n + ' to ví!'; h.children[1].textContent = '+' + m.pts; h.className = 'on'; clearTimeout(hitT); hitT = setTimeout(() => { h.className = ''; }, 2400);
   if (m.first) { beep(784, .12); setTimeout(() => beep(1047, .2), 120); } else beep(880, .1);
+}
+function row(u, rank, plus, all, cls) { const d = el('div', 'rd' + (cls || '')); if (rank) d.append(el('u', '', rank + '.')); d.append(avatar(u), el('b', '', u.n)); if (plus) d.append(el('i', '', '+' + plus)); d.append(el('em', '', String(all))); return d; }
+let kdoKey = '', kdoSeen = new Set();
+// kdo uhodl tohle logo: kolik teď dostal a kolik má celkem
+function drawRight(s) {
+  const on = (s.phase === 'round' || s.phase === 'reveal') && s.right.length > 0 && !s.paused; document.body.classList.toggle('uhod', on);
+  if (!on) { if (s.phase === 'round') { kdoSeen = new Set(); kdoKey = ''; } return; }
+  const key = JSON.stringify(s.right.map(r => [r.id, r.pts, r.all, r.av])); if (key === kdoKey) return; kdoKey = key;
+  const max = s.right.length > 4 ? 3 : 4, L = s.right.slice(0, max).map(r => { const d = row(r, 0, r.pts, r.all, kdoSeen.has(r.id) ? '' : ' novy'); kdoSeen.add(r.id); return d; });
+  if (s.right.length > 4) { const n = s.right.length - 3; L.push(el('div', 'rd dalsi', n < 5 ? `a další ${n}` : `a dalších ${n}`)); } $('kdoR').replaceChildren(...L);
+}
+function drawTable(s) {
+  const on = s.phase === 'tabulka' && !s.paused && !!s.table; $('tab').className = on ? 'on' : ''; if (!on) return;
+  $('tab').children[0].children[1].textContent = `po ${s.no}. logu z ${s.rounds}`; $('tab').children[1].replaceChildren(...s.table.map((u, i) => row(u, i + 1, u.plus, u.pts)));
 }
 function drawVote(v) {
   const M = $('moz'), names = v.opts.map(o => o.n).join('|');
@@ -324,7 +353,8 @@ function apply(s) {
   $('title').textContent = s.cfg.title; fit($('title'), 60, 700);
   $('no').textContent = s.no ? `${s.no} z ${s.rounds}` : '';
   document.body.classList.toggle('reveal', s.phase === 'reveal');
-  drawTop();
+  drawTop(); drawRight(s); drawTable(s);
+  if (s.phase !== 'round' && s.phase !== 'reveal') $('hit').className = '';
   if (!was || was.phase !== s.phase || was.no !== s.no) { if (s.phase === 'reveal') s.right.length ? 0 : beep(220, .25); if (s.phase === 'vyber') beep(587, .15); }
   if (s.logo && s.logo.token !== tok) { stage = ''; loadLogo(s.logo).then(tick).catch(() => { tok = ''; setTimeout(() => { if (ST && ST.logo && ST.logo.token !== tok) loadLogo(ST.logo).then(tick).catch(() => { tok = ''; }); }, 800); }); }
   if (s.phase === 'reveal') { $('ans').textContent = s.logo.name; fit($('ans'), 58, 860); }
