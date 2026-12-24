@@ -47,7 +47,11 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 #dra.rush i{background:linear-gradient(90deg,#FFC2A0,#F0683C)}#dra.rush b{background:radial-gradient(circle at 38% 30%,#fff,#FF9C6E 55%,#E2542C);box-shadow:0 0 28px 8px rgba(255,130,80,.65)}
 #rad{position:absolute;left:44px;right:44px;bottom:8px;height:60px;display:flex;align-items:center;gap:26px;white-space:nowrap}
 #cat{font-size:38px;font-weight:700}
-#mask{font-size:44px;font-weight:800;letter-spacing:.22em;color:var(--slunce);flex:1;text-align:center;min-width:0}
+#mask{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+#bub{flex:none;display:flex;align-items:center;gap:9px;font-size:34px;font-weight:800;color:var(--slunce)}
+#bub i{font-style:normal;display:flex;align-items:center;justify-content:center;min-width:98px;height:54px;padding:0 16px;border-radius:26px;border:3px solid var(--slunce);background:linear-gradient(180deg,rgba(255,240,205,.42),rgba(255,212,138,.14));box-shadow:inset 0 3px 5px rgba(255,255,255,.4),0 4px 9px rgba(4,24,34,.4);letter-spacing:.16em;line-height:1;transition:min-width .3s}
+#bub.nove i{animation:bublina 1.5s ease-out}#bub.nove i:nth-of-type(2){animation-delay:.14s}#bub.nove i:nth-of-type(3){animation-delay:.28s}
+@keyframes bublina{0%{transform:scale(.3);opacity:0}22%{transform:scale(1.2);opacity:1}38%{transform:none}58%{transform:scale(1.1)}76%,100%{transform:none}}
 #pts{font-size:42px;font-weight:800;color:var(--slunce);margin-left:auto}
 #ans{display:none;flex:1;text-align:center;font-size:58px;line-height:60px;font-weight:800;color:var(--slunce)}
 .reveal #ans{display:block}.reveal #cat,.reveal #mask,.reveal #pts{display:none}
@@ -98,7 +102,7 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 #ctl{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 14px 14px;display:none;gap:10px;justify-content:center;background:rgba(10,37,50,.94);z-index:9}
 #ctl.on{display:flex}#ctl button{font:700 17px Figtree,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--slunce);color:var(--ink)}
 #off{position:absolute;left:0;right:0;top:0;text-align:center;font-size:30px;background:#A33E2A;padding:8px 40px;display:none;z-index:4}
-@media (prefers-reduced-motion:reduce){.trpyt,#snih i,#prase,.rd.novy{animation:none}.vo i,#dra i,#dra b{transition:none}}
+@media (prefers-reduced-motion:reduce){.trpyt,#snih i,#prase,.rd.novy,#bub.nove i{animation:none}.vo i,#dra i,#dra b{transition:none}}
 </style>
 </head>
 <body>
@@ -120,7 +124,7 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
   <div id="snih"><i></i><i></i></div>
   <div id="blk">
     <div id="head"><div id="title"></div><div id="no"></div></div>
-    <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><span></span></div></div>
+    <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"><span id="bub"></span></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><span></span></div></div>
       <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="kdo"><div class="hl"><h2>Uhodli</h2><small>teď a celkem</small></div><div id="kdoR"></div></div><div id="tab"><div class="hl"><h2>Průběžné pořadí</h2><small></small></div><div class="mr"></div></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Vyberte kategorii</h2><div id="moz"></div></div></div></div>
     <svg id="molo" viewBox="0 0 1008 60" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C6A50"/><stop offset="1" stop-color="#C49A73"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A563D"/><stop offset="1" stop-color="#3B2A24"/></linearGradient></defs>
       <path d="M46 0H962L1008 34H0Z" fill="url(#d1)"/><path d="M160 0L126 34M280 0L257 34M400 0L388 34M520 0V34M640 0L652 34M760 0L783 34M880 0L914 34" stroke="#6B4C37" stroke-width="3" opacity=".6"/><ellipse cx="504" cy="25" rx="470" ry="8" fill="#2A1B12" opacity=".35"/><path d="M0 34H1008V54H0Z" fill="url(#d2)"/><path d="M0 34H1008" stroke="#E3BD95" stroke-width="2"/></svg>
@@ -296,17 +300,27 @@ function tick() {
     const rush = ST.right.length > 0 && ST.cfg.endMode === 'dobeh', total = rush ? ST.total : roundTotal; sun(left / total, rush);
     const p = 1 - (roundEnd - clock()) / roundTotal, pts = rush ? 1 : p < 1 / 3 ? 3 : p < 2 / 3 ? 2 : 1;
     text('pts', pts === 1 ? '1 bod' : pts + ' body');
-    text('mask', ST.cfg.hintLetters && p > .6 ? ST.logo.mask : '');
-    text('cat', ST.cat && p > .15 ? ST.cat : !ST.cat && ST.cfg.hintCat && p > .3 ? ST.logo.cat : ST.cfg.callText || 'Poznáš ho?');
-    if ($('mask').textContent && ST.logo.token !== maskTok) { maskTok = ST.logo.token; $('mask').style.fontSize = Math.min(44, 440 / (ST.logo.mask.length * .82)) + 'px'; }
+    const nw = bubliny(ST.logo, ST.cfg.hintWords, ST.cfg.hintLetters && p > .6);
+    const vic = nw && p < .3 ? `Napiš ${nw} slova` : '';
+    text('cat', vic || (ST.cat && p > .15 ? ST.cat : !ST.cat && ST.cfg.hintCat && p > .3 ? ST.logo.cat : ST.cfg.callText || 'Poznáš ho?'));
+    { const M = $('bub'), k = M.offsetWidth ? Math.min(1, $('mask').clientWidth / M.offsetWidth) : 1; M.style.transform = k < 1 ? `scale(${k.toFixed(3)})` : ''; }
     const sec = Math.ceil(left / 1000); if (sec !== lastSec && sec <= 3 && sec > 0) beep(660, .06); lastSec = sec;
   } else {
-    text('pts', ''); text('mask', ''); if (ST.phase === 'reveal') wanted();
+    text('pts', ''); bubliny(null); if (ST.phase === 'reveal') wanted();
     if (ST.phase === 'tabulka') text('cat', 'Další logo přijde za chvilku');
     sun(ST.phase === 'vyber' ? (ST.total ? left / ST.total : 1) : ST.phase === 'podium' || ST.phase === 'tabulka' ? left / ST.total : 1);
   }
 }
-let lastSec = 0, maskTok = '';
+let lastSec = 0, bubKey = '';
+// bubliny pod logem: jedna za každé slovo, mezi nimi znak, který je v názvu. Vrací počet slov, když jsou aspoň dvě
+function bubliny(l, slova, pismena) {
+  const M = $('bub'), casti = l ? (l.mask.replace(/[':]/g, '').match(/_+|[^_]+/g) || []) : [], w = casti.filter(c => c[0] === '_'), ukaz = l && (pismena || (slova && w.length > 1)), key = ukaz ? l.token + !!pismena : '';
+  if (key !== bubKey) {
+    const nove = ukaz && !bubKey.startsWith(l.token); bubKey = key; M.className = nove ? 'nove' : '';
+    M.replaceChildren(...(ukaz ? casti.map(c => { if (c[0] === '_') return el('i', '', pismena ? c : ''); const z = c.trim(); return z ? el('span', '', z === '-' ? '–' : z) : null; }).filter(Boolean) : []));
+  }
+  return slova && w.length > 1 && w.every(c => c.length > 1) ? w.length : 0;
+}
 setInterval(tick, 250);
 
 // ---------- lidé ----------
