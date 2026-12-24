@@ -186,7 +186,7 @@ function vanoce(on, y, s, w0) {
 // ---------- rozměry: nahoře místo pro lištu TikToku, dole pro chat ----------
 function layout() {
   const c = (ST && ST.cfg) || { topSpace: 15, chatSpace: 40 };
-  const k = Math.min(innerWidth / 1080, innerHeight / 1600), h = innerHeight / k;
+  const k = Math.min(innerWidth / 1080, innerHeight / 1920), h = innerHeight / k;
   $('sc').style.height = h + 'px'; $('sc').style.transform = `translateX(${(innerWidth - 1080 * k) / 2}px) scale(${k})`;
   const top = h * c.topSpace / 100, avail = h * (100 - c.topSpace - c.chatSpace) / 100, s = Math.min(1, Math.max(.5, avail / 900)), y = top + Math.max(0, (avail - 900 * s) / 2);
   $('blk').style.transform = `translateY(${y}px) scale(${s})`; const zima = !!(ST && ST.cfg.vanoce); krajina(h, y + 822 * s, zima); vanoce(zima, y, s, y + 822 * s);
