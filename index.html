@@ -85,10 +85,15 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 .rd i{font-style:normal;font-size:31px;line-height:42px;font-weight:800;color:#fff;background:linear-gradient(180deg,#45B989,#1B8A61);border-radius:14px;padding:0 11px;flex:none}
 .rd em{font-style:normal;font-size:33px;font-weight:800;min-width:46px;text-align:right;flex:none}
 .rd u{text-decoration:none;font-size:32px;font-weight:800;width:34px;text-align:right;color:#4B6B76;flex:none}
-.rd.dalsi{justify-content:center;font-size:30px;height:52px;box-shadow:none;background:none}
+.rd small{font-size:26px;font-weight:700;color:#4B6B76;flex:none}
 #tab{position:absolute;inset:0;display:none;padding:12px 24px;color:var(--ink);background:linear-gradient(180deg,#F1F7F6,#D6E6E4)}#tab.on{display:block}
-#tab .mr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);grid-auto-flow:column;gap:0 20px}
-#tab .rd{height:66px}#tab .rd:first-child{background:linear-gradient(180deg,#FFF0C9,#FFD591);box-shadow:0 4px 0 #D9A24E,0 8px 12px rgba(8,34,48,.12)}
+#tab .mr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:0 20px}
+#tab .rd{gap:12px;height:45px;margin-top:5px;border-radius:16px;box-shadow:0 3px 0 #A9C3C3}#tab .rd .av{width:38px;height:38px;font-size:20px;border-width:2px}#tab .rd b{font-size:30px}#tab .rd i{font-size:27px;line-height:35px;border-radius:11px}#tab .rd em{font-size:30px}#tab .rd u{width:44px;font-size:28px}
+#tab.prvni .rd:first-child{background:linear-gradient(180deg,#FFF0C9,#FFD591);box-shadow:0 3px 0 #D9A24E}
+/* štítek nahoře: začátek a konec kola, hlasování */
+#head.stit #title{padding:4px 30px 8px;border-radius:30px;text-shadow:none;color:var(--ink);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 6px 14px rgba(8,34,48,.3)}
+#head.zl #title{background:linear-gradient(180deg,#FFE3A4,#F5B95E)}#head.ze #title{background:linear-gradient(180deg,#8BE3BC,#3DB585)}#head.ce #title{background:linear-gradient(180deg,#FFB79A,#EE7A50)}
+.vo.vyh{outline:7px solid #2E9E72;outline-offset:-7px}.vo.ne{opacity:.45}
 /* text a hlasování místo loga */
 #msg,#vol{position:absolute;inset:0;display:none;color:var(--ink);background:linear-gradient(180deg,#fff,#F3EFE6)}
 #msg{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:0 40px}
@@ -125,7 +130,7 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
   <div id="blk">
     <div id="head"><div id="title"></div><div id="no"></div></div>
     <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"><span id="bub"></span></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><span></span></div></div>
-      <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="kdo"><div class="hl"><h2>Uhodli</h2><small>teď a celkem</small></div><div id="kdoR"></div></div><div id="tab"><div class="hl"><h2>Průběžné pořadí</h2><small></small></div><div class="mr"></div></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Vyberte kategorii</h2><div id="moz"></div></div></div></div>
+      <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="kdo"><div class="hl"><h2>Uhodli</h2><small>poslední</small></div><div id="kdoR"></div></div><div id="tab"><div class="hl"><h2>Průběžné pořadí</h2><small></small></div><div class="mr"></div></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Co budeme hádat příště?</h2><div id="moz"></div></div></div></div>
     <svg id="molo" viewBox="0 0 1008 60" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C6A50"/><stop offset="1" stop-color="#C49A73"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A563D"/><stop offset="1" stop-color="#3B2A24"/></linearGradient></defs>
       <path d="M46 0H962L1008 34H0Z" fill="url(#d1)"/><path d="M160 0L126 34M280 0L257 34M400 0L388 34M520 0V34M640 0L652 34M760 0L783 34M880 0L914 34" stroke="#6B4C37" stroke-width="3" opacity=".6"/><ellipse cx="504" cy="25" rx="470" ry="8" fill="#2A1B12" opacity=".35"/><path d="M0 34H1008V54H0Z" fill="url(#d2)"/><path d="M0 34H1008" stroke="#E3BD95" stroke-width="2"/></svg>
     <div class="st" id="s2"></div><div class="st" id="s3"></div><div class="st" id="s1"></div>
@@ -292,7 +297,11 @@ function wanted() {
 }
 let frozen = 0; const clock = () => frozen || Date.now();
 function sun(p, rush) { p = Math.min(1, Math.max(0, p)); $('dra').className = rush ? 'rush' : ''; $('dra').children[0].style.transform = `scaleX(${p})`; $('dra').children[1].style.transform = `translateX(${p * 840}px)`; }
-const text = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+const text = (id, t) => { if ($(id).textContent !== t) { $(id).textContent = t; if (id === 'cat') $(id).style.fontSize = ''; } };
+const text2 = (t) => { const e = $('msg').children[1]; if (e.textContent !== t) e.textContent = t; };
+const loga = (n) => n === 1 ? 'logo' : n < 5 ? 'loga' : 'log';
+// věta přes celý pruh pod logem
+const veta = (t) => { text('cat', t); fit($('cat'), 38, 862); };
 function tick() {
   if (!ST) return; const left = Math.max(0, endAt - clock());
   if (ST.phase === 'round') {
@@ -307,8 +316,8 @@ function tick() {
     const sec = Math.ceil(left / 1000); if (sec !== lastSec && sec <= 3 && sec > 0) beep(660, .06); lastSec = sec;
   } else {
     text('pts', ''); bubliny(null); if (ST.phase === 'reveal') wanted();
-    if (ST.phase === 'tabulka') text('cat', 'Další logo přijde za chvilku');
-    sun(ST.phase === 'vyber' ? (ST.total ? left / ST.total : 1) : ST.phase === 'podium' || ST.phase === 'tabulka' ? left / ST.total : 1);
+    if (ST.phase === 'start' && ST.start && !ST.paused) text2(`${ST.start.k} ${loga(ST.start.k)}, začínáme za ${Math.max(1, Math.ceil(left / 1000))}`);
+    sun(ST.total && !['stop', 'reveal', 'scitani', 'vyhrala'].includes(ST.phase) ? left / ST.total : ST.phase === 'scitani' || ST.phase === 'vyhrala' ? 0 : 1);
   }
 }
 let lastSec = 0, bubKey = '';
@@ -324,7 +333,7 @@ function bubliny(l, slova, pismena) {
 setInterval(tick, 250);
 
 // ---------- lidé ----------
-function avatar(u) { const a = el('div', 'av', (u.n || '?').trim().charAt(0).toUpperCase()); if (/^https:\/\//.test(u.av)) { const i = new Image(); i.onerror = () => i.remove(); i.src = u.av; a.append(i); } return a; }
+function avatar(u) { const a = el('div', 'av', ([...(u.n || '?').trim().replace(/^@/, '')][0] || '?').toUpperCase()); if (/^https:\/\//.test(u.av)) { const i = new Image(); i.onerror = () => i.remove(); i.src = u.av; a.append(i); } return a; }
 const body = (n) => n + (n === 1 ? ' bod' : n > 1 && n < 5 ? ' body' : ' bodů');
 let topKey = '';
 function drawTop() {
@@ -337,24 +346,45 @@ function chip(m) {
   const h = $('hit'); h.children[0].textContent = m.u.n + ' to ví!'; h.children[1].textContent = '+' + m.pts; h.className = 'on'; clearTimeout(hitT); hitT = setTimeout(() => { h.className = ''; }, 2400);
   if (m.first) { beep(784, .12); setTimeout(() => beep(1047, .2), 120); } else beep(880, .1);
 }
-function row(u, rank, plus, all, cls) { const d = el('div', 'rd' + (cls || '')); if (rank) d.append(el('u', '', rank + '.')); d.append(avatar(u), el('b', '', u.n)); if (plus) d.append(el('i', '', '+' + plus)); d.append(el('em', '', String(all))); return d; }
+const uhodlo = (n) => (n === 1 ? 'Uhodl ' : n < 5 ? 'Uhodli ' : 'Uhodlo ') + n;
+function row(u, rank, plus, all, cls) { const d = el('div', 'rd' + (cls || '')); if (rank) d.append(el('u', '', rank + '.')); d.append(avatar(u), el('b', '', u.n)); if (u.t !== undefined) d.append(el('small', '', u.t.toFixed(1).replace('.', ',') + ' s')); if (plus) d.append(el('i', '', '+' + plus)); if (all !== undefined) d.append(el('em', '', String(all))); return d; }
 let kdoKey = '', kdoSeen = new Set();
-// kdo uhodl tohle logo: kolik teď dostal a kolik má celkem
+// při hádání: kolik lidí uhodlo a poslední čtyři (nejnovější nahoře). Všechny ukáže seznam po odhalení
 function drawRight(s) {
-  const on = (s.phase === 'round' || s.phase === 'reveal') && s.right.length > 0 && !s.paused; document.body.classList.toggle('uhod', on);
+  const on = s.phase === 'round' && s.right.length > 0 && !s.paused; document.body.classList.toggle('uhod', on);
   if (!on) { if (s.phase === 'round') { kdoSeen = new Set(); kdoKey = ''; } return; }
-  const key = JSON.stringify(s.right.map(r => [r.id, r.pts, r.all, r.av])); if (key === kdoKey) return; kdoKey = key;
-  const max = s.right.length > 4 ? 3 : 4, L = s.right.slice(0, max).map(r => { const d = row(r, 0, r.pts, r.all, kdoSeen.has(r.id) ? '' : ' novy'); kdoSeen.add(r.id); return d; });
-  if (s.right.length > 4) { const n = s.right.length - 3; L.push(el('div', 'rd dalsi', n < 5 ? `a další ${n}` : `a dalších ${n}`)); } $('kdoR').replaceChildren(...L);
+  const N = s.rightN || s.right.length, key = N + JSON.stringify(s.right.map(r => [r.id, r.pts, r.all, r.av])); if (key === kdoKey) return; kdoKey = key;
+  $('kdo').querySelector('h2').textContent = uhodlo(N); $('kdo').querySelector('small').textContent = N > 4 ? 'poslední 4' : 'teď a celkem';
+  $('kdoR').replaceChildren(...s.right.slice(0, 4).map(r => { const d = row(r, 0, r.pts, r.all, kdoSeen.has(r.id) ? '' : ' novy'); kdoSeen.add(r.id); return d; }));
 }
+// stránky po 12 lidech: kdo uhodl (uhodli), průběžné pořadí (tabulka), konečné pořadí (poradi)
+let tabKey = '';
 function drawTable(s) {
-  const on = s.phase === 'tabulka' && !s.paused && !!s.table; $('tab').className = on ? 'on' : ''; if (!on) return;
-  $('tab').children[0].children[1].textContent = `po ${s.no}. logu z ${s.rounds}`; $('tab').children[1].replaceChildren(...s.table.map((u, i) => row(u, i + 1, u.plus, u.pts)));
+  const l = s.list || (s.table && { from: 1, of: s.players, page: 1, pages: 1, rows: s.table }), on = !!l && !s.paused, T = $('tab'); T.className = on ? 'on' + (l.page === 1 ? ' prvni' : '') : ''; if (!on) { tabKey = ''; return; }
+  const to = l.from + l.rows.length - 1, rozsah = l.of > to || l.page > 1 ? (l.pages > 1 ? `${l.from} až ${to} z ${l.of}` : `prvních ${to} z ${l.of}`) : '';
+  const nad = s.phase === 'uhodli' ? uhodlo(l.of) + (l.of === 1 ? ' člověk' : l.of < 5 ? ' lidé' : ' lidí') : s.phase === 'poradi' ? 'Konečné pořadí' : `Pořadí po ${s.no}. logu`;
+  const vpr = [rozsah, s.phase === 'uhodli' ? 'podle času ve hře' : ''].filter(Boolean).join(', ');
+  const strana = l.pages > 1 ? `Strana ${l.page} ${l.pages > 2 && l.pages < 5 ? 'ze' : 'z'} ${l.pages}` : '';
+  if (s.phase === 'uhodli') $('ans').textContent = 'Bylo to ' + l.name;
+  else veta(strana || (s.phase === 'poradi' ? 'Děkujeme za hru' : s.no % 3 === 1 ? 'Svoji zprávu vidíš hned, do hry dorazí až za chvilku.' : 'Další logo přijde za chvilku'));
+  const key = JSON.stringify([s.phase, l]); if (key === tabKey) return; tabKey = key;
+  T.children[0].children[0].textContent = nad; T.children[0].children[1].textContent = vpr;
+  T.children[1].replaceChildren(...l.rows.map((u, i) => s.phase === 'uhodli' ? row(u, l.from + i, u.pts) : row(u, l.from + i, u.plus, u.pts)));
+}
+// štítek místo nadpisu ukazuje, kde hra zrovna je; mezi logy uvnitř kola zůstává obyčejný nadpis
+function stitek(s) {
+  if (s.paused) return ['', ''];
+  if (s.phase === 'vyber' && s.vote && s.vote.mode === 'chat') return ['ze', 'Hlasujte teď'];
+  if (s.phase === 'scitani' || s.phase === 'vyhrala') return ['ce', 'Konec hlasování'];
+  if (s.phase === 'start') return ['zl', 'Začíná nové kolo'];
+  if (s.phase === 'round' && s.no === s.rounds) return ['zl', 'Poslední logo!'];
+  if (s.phase === 'podium' || s.phase === 'poradi') return ['ce', 'Konec kola'];
+  return ['', ''];
 }
 function drawVote(v) {
   const M = $('moz'), names = v.opts.map(o => o.n).join('|');
   if (M.dataset.n !== names) { M.dataset.n = names; M.replaceChildren(...v.opts.map((o, i) => { const d = el('div', 'vo'); d.append(el('i'), el('u', '', String(i + 1)), el('b', '', o.n), el('em')); return d; })); }
-  v.opts.forEach((o, i) => { const d = M.children[i]; d.children[0].style.transform = `scaleX(${v.total ? o.v / v.total : 0})`; d.children[3].textContent = o.v || ''; });
+  v.opts.forEach((o, i) => { const d = M.children[i]; d.children[0].style.transform = `scaleX(${v.total ? o.v / v.total : 0})`; d.children[3].textContent = o.v || ''; d.className = 'vo' + (v.win >= 0 ? (i === v.win ? ' vyh' : ' ne') : ''); });
 }
 
 // ---------- stav ze serveru ----------
@@ -364,22 +394,23 @@ function apply(s) {
   else if (s.phase === 'round' && s.cfg.endMode === 'cely') roundEnd = endAt;
   if (s.paused) frozen = Date.now();
   layout();
-  $('title').textContent = s.cfg.title; fit($('title'), 60, 700);
-  $('no').textContent = s.no ? `${s.no} z ${s.rounds}` : '';
-  document.body.classList.toggle('reveal', s.phase === 'reveal');
+  const [barva, stit] = stitek(s); $('head').className = stit ? 'stit ' + barva : ''; $('title').textContent = stit || s.cfg.title; fit($('title'), stit ? 54 : 60, 700);
+  $('no').textContent = s.no && s.phase !== 'podium' && s.phase !== 'poradi' ? `${s.no} z ${s.rounds}` : '';
+  document.body.classList.toggle('reveal', s.phase === 'reveal' || (s.phase === 'uhodli' && !s.paused));
   drawTop(); drawRight(s); drawTable(s);
-  if (s.phase !== 'round' && s.phase !== 'reveal') $('hit').className = '';
-  if (!was || was.phase !== s.phase || was.no !== s.no) { if (s.phase === 'reveal') s.right.length ? 0 : beep(220, .25); if (s.phase === 'vyber') beep(587, .15); }
+  if (!['round', 'reveal', 'uhodli', 'tabulka'].includes(s.phase)) $('hit').className = '';
+  if (!was || was.phase !== s.phase || was.no !== s.no) { if (s.phase === 'reveal') s.right.length ? 0 : beep(220, .25); if (s.phase === 'vyber' || s.phase === 'start') beep(587, .15); }
   if (s.logo && s.logo.token !== tok) { stage = ''; loadLogo(s.logo).then(tick).catch(() => { tok = ''; setTimeout(() => { if (ST && ST.logo && ST.logo.token !== tok) loadLogo(ST.logo).then(tick).catch(() => { tok = ''; }); }, 800); }); }
   if (s.phase === 'reveal') { $('ans').textContent = s.logo.name; fit($('ans'), 58, 860); }
   const M = $('msg'), V = $('vol'), clear = () => { cancelAnimationFrame(anim); ground(cx, 'svet'); view = null; stage = ''; };
-  const voting = s.phase === 'vyber' && !s.paused && s.vote && s.vote.mode === 'chat';
-  if (voting) { if (!V.className) clear(); drawVote(s.vote); text('cat', 'Napiš do chatu číslo 1 až 4'); } V.className = voting ? 'on' : '';
+  const voting = ['vyber', 'scitani', 'vyhrala'].includes(s.phase) && !s.paused && s.vote && s.vote.mode === 'chat';
+  if (voting) { if (!V.className) clear(); drawVote(s.vote); $('vol').children[0].textContent = s.phase === 'vyhrala' ? 'Vyhrává ' + s.vote.opts[s.vote.win].n : 'Co budeme hádat příště?'; text('cat', s.phase === 'vyber' ? 'Napiš do chatu číslo 1 až 4' : s.phase === 'scitani' ? 'Počítáme poslední hlasy' : 'Za chvíli začínáme'); } V.className = voting ? 'on' : '';
   const say = (a, b, c) => { M.className = 'on'; M.children[0].textContent = a; fit(M.children[0], 84, 820); M.children[1].textContent = b; if (c !== undefined) text('cat', c); clear(); };
-  if (s.paused) say('Pauza', 'Hned pokračujeme');
+  if (s.paused) say('Pauza', 'Hned pokračujeme', s.cfg.callText || 'Piš značku do chatu');
   else if (s.phase === 'stop') say('Za chvíli začínáme', 'Poznáš logo z pár čtverečků?', '3, 2 nebo 1 bod podle rychlosti');
   else if (s.phase === 'vyber' && !voting) say('Vybíráme kategorii', 'Za chvíli začínáme', 'Připrav se');
-  else if (s.phase === 'podium') { const w = s.podium[0]; say(w ? w.n : 'Tentokrát nikdo', w ? `vyhrává s ${w.pts} ${w.pts === 1 ? 'bodem' : 'body'}` : 'Zkusíme to znovu', 'Další hra začne za chvíli'); if (w && (!was || was.phase !== 'podium')) [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 140)); }
+  else if (s.phase === 'start' && s.start) { say(s.start.n, '', s.cfg.callText || 'Piš značku do chatu'); fit(M.children[0], 104, 820); }
+  else if (s.phase === 'podium') { const w = s.podium[0]; say(w ? w.n : 'Tentokrát nikdo', w ? `vyhrává s ${w.pts} ${w.pts === 1 ? 'bodem' : 'body'}` : 'Zkusíme to znovu', s.players > 1 ? 'Konečné pořadí přijde za chvilku' : 'Děkujeme za hru'); if (w && (!was || was.phase !== 'podium')) [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 140)); }
   else if (M.className) { M.className = ''; stage = ''; }
   tick();
 }
