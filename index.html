@@ -366,7 +366,7 @@ function drawTable(s) {
   const vpr = [rozsah, s.phase === 'uhodli' ? 'podle času ve hře' : ''].filter(Boolean).join(', ');
   const strana = l.pages > 1 ? `Strana ${l.page} ${l.pages > 2 && l.pages < 5 ? 'ze' : 'z'} ${l.pages}` : '';
   if (s.phase === 'uhodli') { const t = 'Bylo to ' + l.name; if ($('ans').textContent !== t) { $('ans').textContent = t; fit($('ans'), 58, 860); } }
-  else veta(strana || (s.phase === 'poradi' ? 'Děkujeme za hru' : s.no % 3 === 1 ? 'Svoji zprávu vidíš hned, do hry dorazí až za chvilku.' : 'Další logo přijde za chvilku'));
+  else veta(s.phase === 'tabulka' && l.page === l.pages ? 'Svoji zprávu vidíš hned, do hry dorazí až za chvilku.' : strana || (s.phase === 'poradi' ? 'Děkujeme za hru' : 'Další logo přijde za chvilku'));
   const key = JSON.stringify([s.phase, l]); if (key === tabKey) return; tabKey = key;
   T.children[0].children[0].textContent = nad; T.children[0].children[1].textContent = vpr;
   T.children[1].replaceChildren(...l.rows.map((u, i) => s.phase === 'uhodli' ? row(u, l.from + i, u.pts) : row(u, l.from + i, u.plus, u.pts)));
