@@ -71,8 +71,8 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nikdo b{opacity:.7}
 /* kdo uhodl: pruh pod logem a tabulka vedle loga */
-#hit{position:absolute;inset:0;border-radius:0 0 58px 58px;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 40px;background:linear-gradient(180deg,#4FC795,#1B8A61);font-size:50px;font-weight:800;text-shadow:0 2px 5px rgba(0,50,30,.45);white-space:nowrap;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
-#hit.on{opacity:1;transform:none}#hit b{overflow:hidden;text-overflow:ellipsis;max-width:620px}#hit span{background:#fff;color:#12704E;border-radius:22px;padding:4px 22px 6px;text-shadow:none}
+#hit{position:absolute;inset:30px 0 0;border-radius:0 0 58px 58px;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 40px 4px;background:linear-gradient(180deg,#4FC795,#1B8A61);font-size:44px;font-weight:800;text-shadow:0 2px 5px rgba(0,50,30,.45);white-space:nowrap;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+#hit.on{opacity:1;transform:none}#hit b{overflow:hidden;text-overflow:ellipsis;max-width:620px}#hit span{background:#fff;color:#12704E;border-radius:18px;padding:0 18px 2px;font-size:40px;text-shadow:none}
 #cv{transition:transform .45s cubic-bezier(.3,.8,.3,1)}.uhod #face{background:#fff}.uhod #cv{transform:translateX(-224px) scale(.5)}
 #kdo{position:absolute;right:0;top:0;bottom:0;width:452px;padding:14px 20px 14px 22px;color:var(--ink);background:linear-gradient(180deg,#E6F1EF,#CFE1DF);box-shadow:-8px 0 18px rgba(8,34,48,.14);transform:translateX(105%);transition:transform .45s cubic-bezier(.3,.8,.3,1)}
 .uhod #kdo{transform:none}
@@ -104,10 +104,30 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 .vo i{position:absolute;inset:0;background:linear-gradient(180deg,#FFE4AE,#F5BC6E);transform-origin:0 0;transform:scaleX(0);transition:transform .4s ease-out}
 .vo u{position:relative;flex:none;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#4B8896,#143E4D 75%);color:#fff;font-size:42px;line-height:66px;font-weight:800;text-align:center;text-decoration:none}
 .vo b{position:relative;flex:1;min-width:0;font-size:35px;line-height:1.08;font-weight:700}.vo em{position:relative;font-style:normal;font-size:40px;font-weight:800}
+/* časomíra: sekundy nahoře vpravo a čára, kterou zelený pruh nezakryje */
+#hr{display:flex;align-items:center;gap:20px;flex:none}
+#cas{display:none;align-items:center;gap:12px;height:70px;padding:0 24px 0 14px;border-radius:35px;background:var(--pas,#0F3644);color:var(--slunce);font-size:46px;line-height:1;font-weight:800;white-space:nowrap;text-shadow:none;font-variant-numeric:tabular-nums;box-shadow:0 6px 14px rgba(8,34,48,.3)}#cas.on{display:flex}
+#cas svg{width:46px;height:46px;flex:none;transform:rotate(-90deg)}#cas circle{fill:none;stroke-width:7;stroke:rgba(255,255,255,.25)}#cas circle+circle{stroke:var(--bar,#F0A45C);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+#cas b{font-weight:800;min-width:92px;text-align:right}#cas.rush{color:#FFC3A6}#cas.rush circle+circle{stroke:#F08A60}
+/* silvestr: tři vzhledy, střídají se po kole. Barvy má každý svoje, rozložení je stejné */
+#silv,#silv .vz{position:absolute;left:0;top:0;width:1080px;height:100%}#silv .vz{animation:prolni 1.6s ease-out}#silv .vz>svg{position:absolute;overflow:visible}
+@keyframes prolni{from{opacity:0}to{opacity:1}}
+.raketa{animation:raketa 11s ease-out infinite both}@keyframes raketa{0%{transform:scale(.12);opacity:0}4%{opacity:1}15%{transform:none;opacity:1}72%{transform:translateY(5px);opacity:.92}90%,100%{transform:translateY(16px);opacity:0}}
+.lampion{animation:lampion 13s ease-in-out infinite alternate}@keyframes lampion{from{transform:translate(-7px,12px)}to{transform:translate(8px,-14px)}}
+.v1{--ink:#17364A;--sklo:rgba(222,235,236,.40);--lem:rgba(255,255,255,.5);--bok:#DDE8E6;--radek:#FAFBF8;--pas:#17364A;--slunce:#F2D596;--slunce2:#E3B96C;--bar:#F2D596;--ok:#2F7D67;--g1:#F8E6B8;--g2:#DDB468;--s1:#E6EDEE;--s2:#9FB6BE;--b1:#EBC3B5;--b2:#B87F72;--m1:#6E8791;--m2:#2C4A5A;--kol:#37667A;--sed:#48636F}
+.v2{--ink:#383447;--sklo:rgba(244,228,222,.40);--lem:rgba(255,248,240,.55);--bok:#EBE0DB;--radek:#FFFBF7;--pas:#3C394D;--slunce:#F4CB94;--slunce2:#E0A76C;--bar:#F0BE84;--ok:#4B7B69;--g1:#F7DFB5;--g2:#DDA96C;--s1:#ECE7EA;--s2:#ACA4B2;--b1:#E8BBAA;--b2:#AE7466;--m1:#8D7068;--m2:#54414A;--kol:#77657A;--sed:#655C6B}
+.v3{--ink:#2B4055;--sklo:rgba(248,232,216,.42);--lem:rgba(255,246,232,.55);--bok:#E9E3DB;--radek:#FFFCF6;--pas:#30465B;--slunce:#FBD79C;--slunce2:#EBAA68;--bar:#F2BA7C;--ok:#42796F;--g1:#FBE0AE;--g2:#E3AA66;--s1:#E8ECEE;--s2:#A6B3BF;--b1:#EBBFA6;--b2:#BA7C63;--m1:#87756F;--m2:#3F4857;--kol:#54718A;--sed:#58677A}
+.silv #cas{box-shadow:inset 0 0 0 2px var(--lem)}.silv #pan{background:var(--sklo);box-shadow:inset 0 0 0 3px var(--lem),0 26px 44px rgba(10,24,36,.34)}.silv #lesk{opacity:.45}.silv #pas{background:var(--pas)}.silv #dra i{background:var(--bar)}
+.silv #hit{background:var(--ok);box-shadow:none;text-shadow:none}.silv #hit span,.silv .rd i{color:var(--ok)}.silv .rd i{color:#fff;background:var(--ok)}
+.silv #kdo,.silv #tab{background:var(--bok)}.silv .rd{background:var(--radek);box-shadow:0 3px 0 rgba(20,40,50,.17)}.silv .hl small,.silv .rd u,.silv .rd small,.silv #msg span{color:var(--sed)}
+.silv #tab.prvni .rd:first-child{background:var(--g1);box-shadow:0 3px 0 var(--g2)}.silv .av,.silv .vo u{background:var(--kol)}
+.silv .st .v{display:none}.silv .st .p{top:0;padding-top:20px;border-radius:14px 14px 0 0;box-shadow:inset 0 4px 0 rgba(255,255,255,.5)}.silv #s1 .p{background:linear-gradient(180deg,var(--g1),var(--g2))}.silv #s2 .p{background:linear-gradient(180deg,var(--s1),var(--s2))}.silv #s3 .p{background:linear-gradient(180deg,var(--b1),var(--b2))}
+.silv #molo path:nth-of-type(1){fill:var(--m1)}.silv #molo path:nth-of-type(2),.silv #molo path:nth-of-type(4),.silv #molo ellipse{display:none}.silv #molo path:nth-of-type(3){fill:var(--m2)}
+.silv .vo{background:var(--bok);box-shadow:0 5px 0 rgba(20,40,50,.2)}.silv .vo i{background:var(--g1)}
 #ctl{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 14px 14px;display:none;gap:10px;justify-content:center;background:rgba(10,37,50,.94);z-index:9}
 #ctl.on{display:flex}#ctl button{font:700 17px Figtree,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--slunce);color:var(--ink)}
 #off{position:absolute;left:0;right:0;top:0;text-align:center;font-size:30px;background:#A33E2A;padding:8px 40px;display:none;z-index:4}
-@media (prefers-reduced-motion:reduce){.trpyt,#snih i,#prase,.rd.novy,#bub.nove i{animation:none}.vo i,#dra i,#dra b{transition:none}}
+@media (prefers-reduced-motion:reduce){#silv .vz,.raketa,.lampion,.trpyt,#snih i,#prase,.rd.novy,#bub.nove i{animation:none}.vo i,#dra i,#dra b{transition:none}}
 </style>
 </head>
 <body>
@@ -126,9 +146,10 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
       <circle cx="44" cy="52" r="6" fill="#2B1607"/><circle cx="42" cy="50" r="2" fill="#fff"/><path d="M35 43Q43 37 51 42" fill="none" stroke="#8F560F" stroke-width="3" stroke-linecap="round"/>
       <path d="M58 23Q66 15 76 21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div>
   <svg id="vpredu" aria-hidden="true"></svg>
+  <div id="silv" aria-hidden="true"></div>
   <div id="snih"><i></i><i></i></div>
   <div id="blk">
-    <div id="head"><div id="title"></div><div id="no"></div></div>
+    <div id="head"><div id="title"></div><div id="hr"><div id="no"></div><div id="cas" role="timer"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18"/><circle cx="23" cy="23" r="18" stroke-dasharray="113.1"/></svg><b></b></div></div></div>
     <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"><span id="bub"></span></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><span></span></div></div>
       <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="kdo"><div class="hl"><h2>Uhodli</h2><small>poslední</small></div><div id="kdoR"></div></div><div id="tab"><div class="hl"><h2>Průběžné pořadí</h2><small></small></div><div class="mr"></div></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Co budeme hádat příště?</h2><div id="moz"></div></div></div></div>
     <svg id="molo" viewBox="0 0 1008 60" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C6A50"/><stop offset="1" stop-color="#C49A73"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A563D"/><stop offset="1" stop-color="#3B2A24"/></linearGradient></defs>
@@ -207,13 +228,64 @@ function vanoce(on, y, s, w0) {
     <path d="M-300 790C-120 762 20 772 130 792S330 806 540 800 860 806 960 788 1200 766 1380 786V824C1100 832 900 822 540 826S0 832-300 824Z" fill="url(#zav)"/>`;
 }
 
+// ---------- silvestr: 1 ohňostroj nad jezerem, 2 zasněžené městečko, 3 lampiony ----------
+// Pozadí se kreslí jednou, hýbou se jen samostatné obrázky raket a lampionů (posun a průhlednost, bez překreslování)
+let silvKey = '';
+function silvestr(druh, h, y, s, w0) {
+  const B = document.body, D = $('silv'), key = druh ? [druh, h, y, s].map(v => Math.round(v * 100)).join() : ''; if (key === silvKey) return; const zmena = silvKey.split(',')[0] !== key.split(',')[0]; silvKey = key;
+  B.classList.toggle('silv', !!druh); for (let i = 1; i < 4; i++) B.classList.toggle('v' + i, druh === i); if (!druh) { D.replaceChildren(); return; }
+  let sd = 1; const seed = (n) => { sd = n * 7919 + 13; }, rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }, r = (a, b) => a + rnd() * (b - a), f = (v) => +v.toFixed(1), HL = f(w0), dole = h - w0;
+  // návrh má nadpis ve výšce 290 a hladinu ve výšce 1112
+  const Y = (v) => v < 290 ? v / 290 * y : v <= 1112 ? y + (v - 290) * s : w0 + v - 1112, mal = Math.min(1, y / 290);
+  const lg = (id, st) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  const zar = (id, c, a) => `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  const plocha = (t) => `<svg viewBox="0 0 1080 ${f(h)}" width="1080" height="${f(h)}" style="left:0;top:0">${t}</svg>`;
+  const hreben = (v, amp, n) => { seed(n); const ph = [0, 0, 0, 0, 0, 0].map(() => rnd() * 6.28), F = [.7, 1.6, 3.1, 6.3, 12, 23], a = [1, .6, .35, .16, .08, .05]; let d = `M0 ${HL + 40}`; for (let x = 0; x <= 1080; x += 12) { let q = 0; F.forEach((g, i) => { q += Math.sin(x / 1080 * g * 6.28 + ph[i]) * a[i]; }); d += `L${x} ${f(HL - v - amp * q / 1.6)}`; } return d + `L1080 ${HL + 40}Z`; };
+  const stromy = (n, lo, hi) => { seed(n); let d = '', x = -12; while (x < 1100) { const e = Math.abs(x - 540) / 540, t = r(lo, hi) * (.55 + e * .75), w = t * .36, b = HL + 4; d += `M${x | 0} ${b - t | 0}l${w * .42 | 0} ${t * .36 | 0}h${-w * .16 | 0}l${w * .42 | 0} ${t * .32 | 0}h${-w * .18 | 0}l${w * .5 | 0} ${t * .33 | 0}H${x - w | 0}l${w * .5 | 0} ${-t * .33 | 0}h${-w * .18 | 0}l${w * .42 | 0} ${-t * .32 | 0}h${-w * .16 | 0}Z`; x += r(18, 46); } return d; };
+  const hvezdy = (n, v, c) => { seed(3); let o = ''; for (let i = 0; i < n; i++) o += `<circle cx="${f(r(0, 1080))}" cy="${f(r(0, v))}" r="${f(r(1, 2.6))}" fill="${c}" opacity="${f(r(.3, .9))}"/>`; return o; };
+  const vybuch = (x, v, R, c, c2, n, z) => { seed(z); let l = '', u = '', t = ''; for (const [k, q, off] of [[n, 1, 0], [Math.round(n * .65), .58, .13]]) for (let i = 0; i < k; i++) { const a = i / k * 6.283 + off + r(-.05, .05), L = R * q * r(.86, 1.06), g = L * .13, px = (m) => f(x + Math.cos(a) * L * m), py = (m) => f(v + Math.sin(a) * L * m + g * m * m * 1.6), p = `M${px(.22)} ${py(.22)}Q${px(.62)} ${f(v + Math.sin(a) * L * .62)} ${px(1)} ${py(1)}`; if (q === 1) l += p; else u += p; t += `<circle cx="${px(1)}" cy="${py(1)}" r="${f(R * .018 + 1.6)}"/>`; }
+    return `<g fill="none" stroke-linecap="round"><path d="${l}" stroke="${c}" stroke-width="${f(R * .012 + 1)}" opacity=".45"/><path d="${l}" stroke="${c}" stroke-width="${f(R * .022 + 1.6)}" stroke-dasharray="0 ${f(R * .085)}"/><path d="${u}" stroke="${c2}" stroke-width="${f(R * .018 + 1.4)}" stroke-dasharray="0 ${f(R * .07)}"/></g><g fill="${c2}">${t}</g>`; };
+  // raketa = vlastní obrázek; nahoře se zmenší, když je tam málo místa
+  const raketa = (x, v, R, c, c2, n, z, i) => { const k = v < 290 ? mal : s; if (k < .25) return ''; R *= k; const Q = f(R * 1.3); return `<svg class="raketa" style="left:${f(x - Q)}px;top:${f(Y(v) - Q)}px;animation-delay:${-(i * 4.3 % 11).toFixed(1)}s" width="${2 * Q}" height="${2 * Q}" viewBox="${-Q} ${-Q} ${2 * Q} ${2 * Q}"><defs>${zar('zr' + druh + z, '#FFE9BD', .3)}</defs><circle r="${Q}" fill="url(#zr${druh}${z})"/>${vybuch(0, 0, R, c, c2, n, z)}</svg>`; };
+  const lesky = (c) => [[68, 250, -80, .4], [94, 360, 80, .34], [126, 200, -240, .26], [164, 300, 160, .2], [214, 180, -40, .14], [278, 240, 120, .09]].map(([v, w, d, o]) => `<rect x="${540 - w / 2 + d}" y="${f(HL + v)}" width="${w}" height="5" rx="2.5" fill="${c}" opacity="${o}"/>`).join('');
+  const Z = ['#F2D596', '#FFEFC9'], RU = ['#D99AA0', '#F3CBC6'], M = ['#8FC4B7', '#D2EBDF']; let html = '';
+  if (druh === 1) {
+    const near = stromy(5, 90, 190);
+    html = plocha(`<defs>${lg('n1', [[0, '#14293F'], [.45, '#24445C'], [.8, '#4B7180'], [1, '#8FA39B']])}</defs><rect width="1080" height="${HL + 8}" fill="url(#n1)"/>${hvezdy(70, w0 * .62, '#E9EEDF')}`)
+      + [[165, 120, 145, ...Z, 26, 1], [905, 112, 156, ...RU, 28, 2], [540, 96, 104, ...M, 22, 3], [36, 700, 120, ...M, 20, 4], [1050, 620, 130, ...Z, 22, 5], [330, 960, 78, ...RU, 18, 6], [748, 950, 84, ...Z, 18, 7]].map((a, i) => raketa(...a, i)).join('')
+      + plocha(`<defs>${lg('w1', [[0, '#7F958F'], [.08, '#3D6170'], [.32, '#1C3A4E'], [1, '#10222F']])}${lg('h1', [[0, '#51788A'], [1, '#7E9A9C']])}${lg('h2', [[0, '#365B6E'], [1, '#567C88']])}<filter id="r1"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="c1"><rect y="${HL}" width="1080" height="${f(dole)}"/></clipPath></defs>
+      <path d="${hreben(150, 70, 8)}" fill="#C9D6D4"/><path transform="translate(0 13)" d="${hreben(150, 66, 8)}" fill="url(#h1)"/><path d="${hreben(84, 52, 15)}" fill="#A9BFC2"/><path transform="translate(0 11)" d="${hreben(84, 49, 15)}" fill="url(#h2)"/><path d="${stromy(9, 60, 110)}" fill="#2B5162"/>
+      <rect y="${HL}" width="1080" height="${f(dole)}" fill="url(#w1)"/><g clip-path="url(#c1)"><g filter="url(#r1)" opacity=".5"><g transform="translate(0 ${HL}) scale(1 -.62)">${[[330, -152, 120, ...RU, 18, 6], [748, -162, 130, ...Z, 18, 7], [905, -512, 170, ...RU, 24, 2], [150, -472, 170, ...Z, 24, 1]].map(a => vybuch(...a)).join('')}</g><path transform="translate(0 ${f(HL * 1.8 + 4)}) scale(1 -.8)" d="${near}" fill="#122C3B"/></g></g>
+      <path transform="translate(-2 -8)" d="${near}" fill="#D7E1DE"/><path d="${near}" fill="#183646"/>${lesky('#F2D9A6')}`);
+  } else if (druh === 2) {
+    const dum = (x, w, v, c, rc, z, velky) => { seed(z); const t = HL + 20 - v, rh = w * r(.42, .6), m = x + w / 2, sn = '#F0ECE8'; let o = velky ? `<path d="M${f(x + w * .68)} ${f(t - rh * .9)}h${f(w * .13)}v${f(rh * .8)}h${f(-w * .13)}Z" fill="${rc}"/><rect x="${f(x + w * .66)}" y="${f(t - rh * .98)}" width="${f(w * .17)}" height="9" rx="4" fill="${sn}"/>` : '';
+      o += `<rect x="${f(x)}" y="${f(t)}" width="${f(w)}" height="${f(v + 30)}" fill="${c}"/><path d="M${f(x - 10)} ${f(t + 5)}L${f(m)} ${f(t - rh)}L${f(x + w + 10)} ${f(t + 5)}Z" fill="${rc}"/>`; if (!velky) return o;
+      o += `<path d="M${f(x - 11)} ${f(t + 6)}L${f(m)} ${f(t - rh - 5)}L${f(x + w + 11)} ${f(t + 6)}" fill="none" stroke="${sn}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const n = w > 125 ? 3 : 2, ww = w * .17, g = (w - n * ww) / (n + 1); for (let j = 0; j < Math.floor(v / 62); j++) for (let i = 0; i < n; i++) { const on = rnd() > .3, wx = x + g + i * (ww + g), wy = t + 22 + j * 60; o += `<rect x="${f(wx)}" y="${f(wy)}" width="${f(ww)}" height="32" rx="3" fill="${on ? '#F4C98B' : '#5B5868'}"/><path d="M${f(wx + ww / 2)} ${f(wy)}v32M${f(wx)} ${f(wy + 14)}h${f(ww)}" stroke="${c}" stroke-width="2.5"/><rect x="${f(wx - 3)}" y="${f(wy + 31)}" width="${f(ww + 6)}" height="5" rx="2.5" fill="${sn}"/>`; } return o; };
+    let zadni = '', predni = '', x = -30, i = 1; while (x < 1090) { seed(i + 40); const w = r(60, 96), v = r(150, 215); zadni += dum(x, w, v, '#7A6C7C', '#665A6C', i + 40, false); x += w + 2; i++; }
+    x = -26; i = 1; const C = ['#8C6A67', '#A3806D', '#6E7079', '#94776F', '#7C6470']; while (x < 1080) { seed(i + 9); const e = Math.abs(x + 60 - 540) / 540, w = r(104, 146), v = r(112, 150) + e * 62; predni += dum(x, w, v, C[i % 5], '#54454F', i + 9, true); x += w + 3; i++; }
+    const A = ['#F0CB98', '#FCE7C9'], K = ['#E3ABA0', '#F8D6CC'];
+    html = plocha(`<defs>${lg('n2', [[0, '#34384E'], [.4, '#5A5468'], [.72, '#957B82'], [1, '#D3A998']])}</defs><rect width="1080" height="${HL + 30}" fill="url(#n2)"/>${hvezdy(40, w0 * .38, '#F6E9DA')}`)
+      + [[170, 122, 138, ...A, 24, 1], [912, 120, 144, ...K, 26, 2], [545, 95, 88, ...A, 20, 3], [22, 640, 96, ...K, 18, 5], [1064, 560, 104, ...A, 18, 6]].map((a, i) => raketa(...a, i)).join('')
+      + plocha(`<defs>${lg('w2', [[0, '#D9CCCB'], [.1, '#A2949E'], [.34, '#5B5567'], [1, '#2B2C3C']])}${zar('z2', '#FFE2B4', .6)}</defs>${zadni}${predni}<path d="M0 ${HL + 4}C200 ${HL - 16} 380 ${HL + 10} 560 ${HL}S900 ${HL - 14} 1080 ${HL + 2}V${f(h)}H0Z" fill="url(#w2)"/>${[70, 1012].map(q => `<ellipse cx="${q}" cy="${HL + 38}" rx="120" ry="24" fill="url(#z2)"/>`).join('')}`);
+  } else {
+    const lam = (x, v, k, o, i) => { k *= v < 290 ? Math.max(.35, mal) : s; const Q = f(150 * k); return `<svg class="lampion" style="left:${f(x - Q)}px;top:${f(Y(v) - Q)}px;animation-delay:${-(i * 5.7 % 26).toFixed(1)}s" width="${2 * Q}" height="${2 * Q}" viewBox="-150 -150 300 300"><defs>${zar('zl' + i, '#FFDFA3', .5)}${lg('l' + i, [[0, '#D98A5E'], [.55, '#EFB376'], [1, '#FFE3A8']])}</defs><circle r="150" fill="url(#zl${i})"/><g transform="rotate(${o})"><path d="M-44-58Q0-84 44-58L58 26Q46 56 26 62H-26Q-46 56-58 26Z" fill="url(#l${i})"/><path d="M-20-69Q-28 0-14 62M20-69Q28 0 14 62" stroke="#B9694A" stroke-width="2" fill="none" opacity=".45"/><ellipse cy="62" rx="27" ry="6" fill="#8E4A35"/><ellipse cy="58" rx="13" ry="16" fill="#FFF6D8" opacity=".9"/></g></svg>`; };
+    html = plocha(`<defs>${lg('n3', [[0, '#2F4660'], [.4, '#5C7387'], [.72, '#B99F95'], [1, '#E8BD94']])}${lg('w3', [[0, '#D6AE90'], [.09, '#8A8587'], [.32, '#40586C'], [1, '#1F3143']])}<filter id="r3"><feGaussianBlur stdDeviation="9"/></filter></defs><rect width="1080" height="${HL + 8}" fill="url(#n3)"/>${hvezdy(36, w0 * .3, '#F8EBD6')}
+      <path d="${hreben(120, 58, 31)}" fill="#8C8A92"/><path d="${hreben(66, 40, 24)}" fill="#62707F"/><path d="${hreben(22, 20, 6)}" fill="#3D5164"/><rect y="${HL}" width="1080" height="${f(dole)}" fill="url(#w3)"/><g filter="url(#r3)" opacity=".6">${[[120, 128, 40], [330, 103, 26], [742, 100, 24], [930, 138, 46], [40, 218, 34], [1040, 228, 32], [540, 178, 24]].map(([x, v, w]) => `<ellipse cx="${x}" cy="${HL + v}" rx="${w}" ry="${w * 1.7}" fill="#F2B87A"/>`).join('')}</g>${lesky('#FBD9A4')}`)
+      + [[120, 150, 1, -5], [330, 90, .6, 4], [520, 190, .42, -3], [700, 80, .72, 5], [930, 175, 1.12, 4], [30, 470, .5, 6], [1056, 440, .42, -6], [26, 790, .8, 4], [1058, 740, .7, -5], [330, 935, .42, 4], [742, 925, .36, -4], [36, 985, .4, -3], [1040, 960, .46, 5]].map((a, i) => lam(...a, i)).join('');
+  }
+  const V = el('div', 'vz'); V.innerHTML = html; const stare = [...D.children]; if (!zmena) { V.style.animation = 'none'; D.replaceChildren(V); } else { D.append(V); setTimeout(() => stare.forEach(e => e.remove()), 1700); }
+}
+
 // ---------- rozměry: nahoře místo pro lištu TikToku, dole pro chat ----------
 function layout() {
   const c = (ST && ST.cfg) || { topSpace: 15, chatSpace: 40 };
   const k = Math.min(innerWidth / 1080, innerHeight / 1920), h = innerHeight / k;
   $('sc').style.height = h + 'px'; $('sc').style.transform = `translateX(${(innerWidth - 1080 * k) / 2}px) scale(${k})`;
   const top = h * c.topSpace / 100, avail = h * (100 - c.topSpace - c.chatSpace) / 100, s = Math.min(1, Math.max(.5, avail / 900)), y = top + Math.max(0, (avail - 900 * s) / 2);
-  $('blk').style.transform = `translateY(${y}px) scale(${s})`; const zima = !!(ST && ST.cfg.vanoce); krajina(h, y + 822 * s, zima); vanoce(zima, y, s, y + 822 * s);
+  $('blk').style.transform = `translateY(${y}px) scale(${s})`; const w0 = y + 822 * s, sv = (ST && ST.cfg.silvestr) || 0, zima = !sv && !!(ST && ST.cfg.vanoce);
+  silvestr(sv, h, y, s, w0); $('kraj').style.display = sv ? 'none' : ''; if (!sv) krajina(h, w0, zima); vanoce(zima, y, s, w0);
+  if (sv === 2) { $('snih').style.display = 'block'; $('snih').style.height = w0 + 'px'; }
 }
 addEventListener('resize', layout);
 
@@ -302,8 +374,13 @@ const text2 = (t) => { const e = $('msg').children[1]; if (e.textContent !== t) 
 const loga = (n) => n === 1 ? 'logo' : n < 5 ? 'loga' : 'log';
 // věta přes celý pruh pod logem
 const veta = (t) => { text('cat', t); fit($('cat'), 38, 862); };
+function casomira(left, total, rush) {
+  const on = !!ST && !ST.paused && (ST.phase === 'round' || (ST.phase === 'vyber' && !!ST.vote && ST.vote.mode === 'chat')), C = $('cas'); C.className = (on ? 'on' : '') + (on && (rush || left <= 5000) ? ' rush' : ''); if (!on) return;
+  text2b(C.lastChild, Math.ceil(left / 1000) + ' s'); C.querySelectorAll('circle')[1].style.strokeDashoffset = (113.1 * (1 - Math.min(1, total ? left / total : 0))).toFixed(1);
+}
+const text2b = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 function tick() {
-  if (!ST) return; const left = Math.max(0, endAt - clock());
+  if (!ST) return; const left = Math.max(0, endAt - clock()); casomira(left, ST.phase === 'round' && !(ST.right.length > 0 && ST.cfg.endMode === 'dobeh') ? roundTotal : ST.total, ST.phase === 'round' && ST.right.length > 0 && ST.cfg.endMode === 'dobeh');
   if (ST.phase === 'round') {
     wanted();
     const rush = ST.right.length > 0 && ST.cfg.endMode === 'dobeh', total = rush ? ST.total : roundTotal; sun(left / total, rush);
@@ -394,7 +471,7 @@ function apply(s) {
   else if (s.phase === 'round' && s.cfg.endMode === 'cely') roundEnd = endAt;
   if (s.paused) frozen = Date.now();
   layout();
-  const [barva, stit] = stitek(s); $('head').className = stit ? 'stit ' + barva : ''; $('title').textContent = stit || s.cfg.title; fit($('title'), stit ? 54 : 60, 700);
+  const [barva, stit] = stitek(s); $('head').className = stit ? 'stit ' + barva : ''; $('title').textContent = stit || s.cfg.title; fit($('title'), stit ? 50 : 60, 500);
   $('no').textContent = s.no && s.phase !== 'podium' && s.phase !== 'poradi' ? `${s.no} z ${s.rounds}` : '';
   document.body.classList.toggle('reveal', s.phase === 'reveal' || (s.phase === 'uhodli' && !s.paused));
   drawTop(); drawRight(s); drawTable(s);
