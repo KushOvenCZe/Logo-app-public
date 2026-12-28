@@ -124,6 +124,12 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
 .silv .st .v{display:none}.silv .st .p{top:0;padding-top:20px;border-radius:14px 14px 0 0;box-shadow:inset 0 4px 0 rgba(255,255,255,.5)}.silv #s1 .p{background:linear-gradient(180deg,var(--g1),var(--g2))}.silv #s2 .p{background:linear-gradient(180deg,var(--s1),var(--s2))}.silv #s3 .p{background:linear-gradient(180deg,var(--b1),var(--b2))}
 .silv #molo path:nth-of-type(1){fill:var(--m1)}.silv #molo path:nth-of-type(2),.silv #molo path:nth-of-type(4),.silv #molo ellipse{display:none}.silv #molo path:nth-of-type(3){fill:var(--m2)}
 .silv .vo{background:var(--bok);box-shadow:0 5px 0 rgba(20,40,50,.2)}.silv .vo i{background:var(--g1)}
+/* série, nováček a zlaté logo */
+.ohen{display:inline-flex;align-items:center;gap:3px;flex:none;color:#B4501E;font-size:28px;line-height:1;font-weight:800}.ohen svg{width:26px;height:32px}#tab .ohen{font-size:25px}#tab .ohen svg{width:21px;height:26px}#hit .ohen{color:#fff;font-size:38px;background:none;padding:0}#hit .ohen svg{width:34px;height:42px}
+#hit i{font-style:normal}#hit i:empty{display:none}.silv #hit .ohen{color:#fff}
+.st b .ohen{font-size:.8em;margin-left:8px;vertical-align:-2px}
+body.zlate #pan{background:linear-gradient(180deg,#FFE9AE,#E2AE4E);box-shadow:inset 0 0 0 3px #FFF3CF,0 0 46px 6px rgba(255,214,130,.5),0 26px 44px rgba(10,24,36,.34)}
+body.zlate #pas{background:linear-gradient(180deg,#5A4220,#3E2C14)}body.zlate #pts,body.zlate #cat{color:#FFE3A0}
 #ctl{position:fixed;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 14px 14px;display:none;gap:10px;justify-content:center;background:rgba(10,37,50,.94);z-index:9}
 #ctl.on{display:flex}#ctl button{font:700 17px Figtree,sans-serif;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:var(--slunce);color:var(--ink)}
 #off{position:absolute;left:0;right:0;top:0;text-align:center;font-size:30px;background:#A33E2A;padding:8px 40px;display:none;z-index:4}
@@ -150,7 +156,7 @@ body{font-family:Figtree,sans-serif;font-weight:600;color:#fff}
   <div id="snih"><i></i><i></i></div>
   <div id="blk">
     <div id="head"><div id="title"></div><div id="hr"><div id="no"></div><div id="cas" role="timer"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18"/><circle cx="23" cy="23" r="18" stroke-dasharray="113.1"/></svg><b></b></div></div></div>
-    <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"><span id="bub"></span></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><span></span></div></div>
+    <div id="pan"><div id="pas"><div id="dra"><i></i><b></b></div><div id="rad"><span id="cat"></span><span id="mask"><span id="bub"></span></span><span id="ans"></span><span id="pts"></span></div><div id="hit"><b></b><i></i><span></span></div></div>
       <div id="face"><canvas id="cv" width="908" height="380"></canvas><div id="lesk"></div><div id="kdo"><div class="hl"><h2>Uhodli</h2><small>poslední</small></div><div id="kdoR"></div></div><div id="tab"><div class="hl"><h2>Průběžné pořadí</h2><small></small></div><div class="mr"></div></div><div id="msg"><b></b><span></span></div><div id="vol"><h2>Co budeme hádat příště?</h2><div id="moz"></div></div></div></div>
     <svg id="molo" viewBox="0 0 1008 60" aria-hidden="true"><defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C6A50"/><stop offset="1" stop-color="#C49A73"/></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A563D"/><stop offset="1" stop-color="#3B2A24"/></linearGradient></defs>
       <path d="M46 0H962L1008 34H0Z" fill="url(#d1)"/><path d="M160 0L126 34M280 0L257 34M400 0L388 34M520 0V34M640 0L652 34M760 0L783 34M880 0L914 34" stroke="#6B4C37" stroke-width="3" opacity=".6"/><ellipse cx="504" cy="25" rx="470" ry="8" fill="#2A1B12" opacity=".35"/><path d="M0 34H1008V54H0Z" fill="url(#d2)"/><path d="M0 34H1008" stroke="#E3BD95" stroke-width="2"/></svg>
@@ -384,11 +390,11 @@ function tick() {
   if (ST.phase === 'round') {
     wanted();
     const rush = ST.right.length > 0 && ST.cfg.endMode === 'dobeh', total = rush ? ST.total : roundTotal; sun(left / total, rush);
-    const p = 1 - (roundEnd - clock()) / roundTotal, pts = rush ? 1 : p < 1 / 3 ? 3 : p < 2 / 3 ? 2 : 1;
-    text('pts', pts === 1 ? '1 bod' : pts + ' body');
+    const p = 1 - (roundEnd - clock()) / roundTotal, pts = (rush ? 1 : p < 1 / 3 ? 3 : p < 2 / 3 ? 2 : 1) * (ST.zlate === 'ted' ? 2 : 1);
+    text('pts', body(pts));
     const nw = bubliny(ST.logo, ST.cfg.hintWords, ST.cfg.hintLetters && p > .6);
     const vic = nw && p < .3 ? `Napiš ${nw} slova` : '';
-    text('cat', vic || (ST.cat && p > .15 ? ST.cat : !ST.cat && ST.cfg.hintCat && p > .3 ? ST.logo.cat : ST.cfg.callText || 'Poznáš ho?'));
+    text('cat', p <= .15 && ST.zlate ? (ST.zlate === 'ted' ? 'Dvojnásobek bodů' : 'Zlaté logo ještě přijde') : vic || (ST.cat && p > .15 ? ST.cat : !ST.cat && ST.cfg.hintCat && p > .3 ? ST.logo.cat : ST.cfg.callText || 'Poznáš ho?'));
     { const M = $('bub'), k = M.offsetWidth ? Math.min(1, $('mask').clientWidth / M.offsetWidth) : 1; M.style.transform = k < 1 ? `scale(${k.toFixed(3)})` : ''; }
     const sec = Math.ceil(left / 1000); if (sec !== lastSec && sec <= 3 && sec > 0) beep(660, .06); lastSec = sec;
   } else {
@@ -418,19 +424,24 @@ function drawTop() {
   [0, 1, 2].forEach(i => { const u = ST.top[i], t = $('s' + (i + 1)), p = el('div', 'p'); t.className = 'st' + (u ? '' : ' nikdo');
     p.append(el('b', '', u ? `${i + 1}. ${u.n}` : `${i + 1}.`)); if (u) p.append(el('span', '', body(u.pts))); t.replaceChildren(...(u ? [avatar(u)] : []), el('div', 'v'), p); });
 }
-let hitT = 0;
+let hitT = 0, novyDo = 0;
+function ohen(n) { const e = el('span', 'ohen'); e.innerHTML = '<svg viewBox="0 0 26 32" aria-hidden="true"><path d="M14 0c1 6 9 9 9 18a10 10 0 0 1-20 1c0-5 3-7 4-11 2 1 3 3 3 5 3-3 5-7 4-13Z" fill="#EE8135"/><path d="M13.500 15c.5 4 4.500 5 4.500 9a5 5 0 0 1-10 0c0-3 2-4 2.500-6 1 .5 1.500 1 2 2 .8-1.500 1.200-3 1-5Z" fill="#FFD98A"/></svg>'; e.append(String(n)); return e; }
 function chip(m) {
-  const h = $('hit'); h.children[0].textContent = m.u.n + ' to ví!'; h.children[1].textContent = '+' + m.pts; h.className = 'on'; clearTimeout(hitT); hitT = setTimeout(() => { h.className = ''; }, 2400);
+  // přivítání nováčka nesmí hned přepsat další odpověď; ostatní jména jsou vidět v seznamu vedle loga
+  if (m.novy || Date.now() > novyDo) {
+    if (m.novy) novyDo = Date.now() + 2200;
+    const h = $('hit'); h.children[0].textContent = m.u.n + (m.novy ? ' poprvé boduje!' : ' to ví!'); h.children[1].replaceChildren(...(m.u.se && !m.novy ? [ohen(m.u.se)] : [])); h.children[2].textContent = '+' + m.pts; h.className = 'on'; clearTimeout(hitT); hitT = setTimeout(() => { h.className = ''; }, m.novy ? 3200 : 2400);
+  }
   if (m.first) { beep(784, .12); setTimeout(() => beep(1047, .2), 120); } else beep(880, .1);
 }
 const uhodlo = (n) => (n === 1 ? 'Uhodl ' : n < 5 ? 'Uhodli ' : 'Uhodlo ') + n;
-function row(u, rank, plus, all, cls) { const d = el('div', 'rd' + (cls || '')); if (rank) d.append(el('u', '', rank + '.')); d.append(avatar(u), el('b', '', u.n)); if (u.t !== undefined) d.append(el('small', '', u.t.toFixed(1).replace('.', ',') + ' s')); if (plus) d.append(el('i', '', '+' + plus)); if (all !== undefined) d.append(el('em', '', String(all))); return d; }
+function row(u, rank, plus, all, cls) { const d = el('div', 'rd' + (cls || '')); if (rank) d.append(el('u', '', rank + '.')); d.append(avatar(u), el('b', '', u.n)); if (u.se) d.append(ohen(u.se)); if (u.t !== undefined) d.append(el('small', '', u.t.toFixed(1).replace('.', ',') + ' s')); if (plus) d.append(el('i', '', '+' + plus)); if (all !== undefined) d.append(el('em', '', String(all))); return d; }
 let kdoKey = '', kdoSeen = new Set();
 // při hádání: kolik lidí uhodlo a poslední čtyři (nejnovější nahoře). Všechny ukáže seznam po odhalení
 function drawRight(s) {
   const on = s.phase === 'round' && s.right.length > 0 && !s.paused; document.body.classList.toggle('uhod', on);
   if (!on) { if (s.phase === 'round') { kdoSeen = new Set(); kdoKey = ''; } return; }
-  const N = s.rightN || s.right.length, key = N + JSON.stringify(s.right.map(r => [r.id, r.pts, r.all, r.av])); if (key === kdoKey) return; kdoKey = key;
+  const N = s.rightN || s.right.length, key = N + JSON.stringify(s.right.map(r => [r.id, r.pts, r.all, r.av, r.se])); if (key === kdoKey) return; kdoKey = key;
   $('kdo').querySelector('h2').textContent = uhodlo(N); $('kdo').querySelector('small').textContent = N > 4 ? 'poslední 4' : 'teď a celkem';
   $('kdoR').replaceChildren(...s.right.slice(0, 4).map(r => { const d = row(r, 0, r.pts, r.all, kdoSeen.has(r.id) ? '' : ' novy'); kdoSeen.add(r.id); return d; }));
 }
@@ -454,6 +465,7 @@ function stitek(s) {
   if (s.phase === 'vyber' && s.vote && s.vote.mode === 'chat') return ['ze', 'Hlasujte teď'];
   if (s.phase === 'scitani' || s.phase === 'vyhrala') return ['ce', 'Konec hlasování'];
   if (s.phase === 'start') return ['zl', 'Začíná nové kolo'];
+  if (s.phase === 'round' && s.zlate === 'ted') return ['zl', s.no === s.rounds ? 'Poslední je zlaté!' : 'Zlaté logo!'];
   if (s.phase === 'round' && s.no === s.rounds) return ['zl', 'Poslední logo!'];
   if (s.phase === 'podium' || s.phase === 'poradi') return ['ce', 'Konec kola'];
   return ['', ''];
@@ -474,6 +486,7 @@ function apply(s) {
   const [barva, stit] = stitek(s); $('head').className = stit ? 'stit ' + barva : ''; $('title').textContent = stit || s.cfg.title; fit($('title'), stit ? 50 : 60, 500);
   $('no').textContent = s.no && s.phase !== 'podium' && s.phase !== 'poradi' ? `${s.no} z ${s.rounds}` : '';
   document.body.classList.toggle('reveal', s.phase === 'reveal' || (s.phase === 'uhodli' && !s.paused));
+  document.body.classList.toggle('zlate', s.zlate === 'ted' && !s.paused); if (s.zlate === 'ted' && s.phase === 'round' && (!was || was.no !== s.no)) [784, 988, 1175].forEach((q, i) => setTimeout(() => beep(q, .15), i * 110));
   drawTop(); drawRight(s); drawTable(s);
   if (!['round', 'reveal', 'uhodli', 'tabulka'].includes(s.phase)) $('hit').className = '';
   if (!was || was.phase !== s.phase || was.no !== s.no) { if (s.phase === 'reveal') s.right.length ? 0 : beep(220, .25); if (s.phase === 'vyber' || s.phase === 'start') beep(587, .15); }
@@ -486,7 +499,7 @@ function apply(s) {
   if (s.paused) say('Pauza', 'Hned pokračujeme', s.cfg.callText || 'Piš značku do chatu');
   else if (s.phase === 'stop') say('Za chvíli začínáme', 'Poznáš logo z pár čtverečků?', '3, 2 nebo 1 bod podle rychlosti');
   else if (s.phase === 'vyber' && !voting) say('Vybíráme kategorii', 'Za chvíli začínáme', 'Připrav se');
-  else if (s.phase === 'start' && s.start) { say(s.start.n, '', s.cfg.callText || 'Piš značku do chatu'); fit(M.children[0], 104, 820); }
+  else if (s.phase === 'start' && s.start) { say(s.start.n, '', s.zlate ? 'Jedno z posledních log je zlaté, za dvojnásobek' : s.cfg.callText || 'Piš značku do chatu'); if (s.zlate) fit($('cat'), 38, 862); fit(M.children[0], 104, 820); }
   else if (s.phase === 'podium') { const w = s.podium[0]; say(w ? w.n : 'Tentokrát nikdo', w ? `vyhrává s ${w.pts} ${w.pts === 1 ? 'bodem' : 'body'}` : 'Zkusíme to znovu', s.players > 1 ? 'Konečné pořadí přijde za chvilku' : 'Děkujeme za hru'); if (w && (!was || was.phase !== 'podium')) [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .2), i * 140)); }
   else if (M.className) { M.className = ''; stage = ''; }
   tick();
